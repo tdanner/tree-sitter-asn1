@@ -282,6 +282,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "trap_type_assignment"
+        },
+        {
+          "type": "SYMBOL",
           "name": "textual_convention_definition"
         },
         {
@@ -840,6 +844,105 @@
         }
       ]
     },
+    "trap_type_assignment": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "TRAP-TYPE"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "enterprise_clause"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "variables_clause"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "description_clause"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "::="
+        },
+        {
+          "type": "SYMBOL",
+          "name": "number"
+        }
+      ]
+    },
+    "enterprise_clause": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "ENTERPRISE"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        }
+      ]
+    },
+    "variables_clause": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "VARIABLES"
+        },
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
+    },
     "notification_type_clauses": {
       "type": "SEQ",
       "members": [
@@ -982,12 +1085,20 @@
           }
         },
         {
-          "type": "FIELD",
-          "name": "description",
-          "content": {
-            "type": "SYMBOL",
-            "name": "description_clause"
-          }
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "description",
+              "content": {
+                "type": "SYMBOL",
+                "name": "description_clause"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "CHOICE",
@@ -1056,8 +1167,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "MAX-ACCESS"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "MAX-ACCESS"
+            },
+            {
+              "type": "STRING",
+              "value": "ACCESS"
+            }
+          ]
         },
         {
           "type": "CHOICE",
@@ -1542,6 +1662,14 @@
             {
               "type": "STRING",
               "value": "obsolete"
+            },
+            {
+              "type": "STRING",
+              "value": "mandatory"
+            },
+            {
+              "type": "STRING",
+              "value": "optional"
             }
           ]
         }

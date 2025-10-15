@@ -71,6 +71,7 @@ export default grammar({
         $.object_identifier_assignment,
         $.object_type_assignment,
         $.notification_type_assignment,
+        $.trap_type_assignment,
         $.textual_convention_definition,
         $.type_assignment,
       ),
@@ -211,6 +212,22 @@ export default grammar({
         $.object_identifier_value,
       ),
 
+    trap_type_assignment: ($) =>
+      seq(
+        $.identifier,
+        "TRAP-TYPE",
+        $.enterprise_clause,
+        optional($.variables_clause),
+        optional($.description_clause),
+        "::=",
+        $.number,
+      ),
+
+    enterprise_clause: ($) => seq("ENTERPRISE", $.identifier),
+    
+    variables_clause: ($) =>
+      seq("VARIABLES", "{", $.identifier, repeat(seq(",", $.identifier)), "}"),
+
     notification_type_clauses: ($) =>
       seq(
         optional(field("objects", $.objects_clause)),
@@ -228,7 +245,7 @@ export default grammar({
         optional(field("units", $.units_clause)),
         optional(field("max_access", $.max_access_clause)),
         field("status", $.status_clause),
-        field("description", $.description_clause),
+        optional(field("description", $.description_clause)),
         optional(field("reference", $.reference_clause)),
         optional(field("index", $.index_clause)),
         optional(field("defval", $.defval_clause)),
@@ -237,7 +254,7 @@ export default grammar({
     units_clause: ($) => seq("UNITS", $.string),
     max_access_clause: ($) =>
       seq(
-        "MAX-ACCESS",
+        choice("MAX-ACCESS", "ACCESS"),
         choice(
           "not-accessible",
           "accessible-for-notify",
@@ -323,7 +340,7 @@ export default grammar({
 
     display_hint_clause: ($) => seq("DISPLAY-HINT", $.string),
     status_clause: ($) =>
-      seq("STATUS", choice("current", "deprecated", "obsolete")),
+      seq("STATUS", choice("current", "deprecated", "obsolete", "mandatory", "optional")),
     reference_clause: ($) => seq("REFERENCE", $.string),
 
     syntax_clause: ($) => seq("SYNTAX", $.type),

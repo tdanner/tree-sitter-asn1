@@ -44,6 +44,10 @@
           "named": true
         },
         {
+          "type": "trap_type_assignment",
+          "named": true
+        },
+        {
           "type": "type_assignment",
           "named": true
         }
@@ -201,6 +205,21 @@
       "types": [
         {
           "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "enterprise_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
           "named": true
         }
       ]
@@ -871,7 +890,7 @@
       },
       "description": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "description_clause",
@@ -1200,6 +1219,37 @@
     }
   },
   {
+    "type": "trap_type_assignment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "description_clause",
+          "named": true
+        },
+        {
+          "type": "enterprise_clause",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "variables_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "type",
     "named": true,
     "fields": {},
@@ -1265,6 +1315,21 @@
     }
   },
   {
+    "type": "variables_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "(",
     "named": false
   },
@@ -1282,6 +1347,10 @@
   },
   {
     "type": ";",
+    "named": false
+  },
+  {
+    "type": "ACCESS",
     "named": false
   },
   {
@@ -1318,6 +1387,10 @@
   },
   {
     "type": "END",
+    "named": false
+  },
+  {
+    "type": "ENTERPRISE",
     "named": false
   },
   {
@@ -1449,7 +1522,15 @@
     "named": false
   },
   {
+    "type": "TRAP-TYPE",
+    "named": false
+  },
+  {
     "type": "UNITS",
+    "named": false
+  },
+  {
+    "type": "VARIABLES",
     "named": false
   },
   {
@@ -1478,6 +1559,10 @@
     "named": true
   },
   {
+    "type": "mandatory",
+    "named": false
+  },
+  {
     "type": "module_identifier",
     "named": true
   },
@@ -1491,6 +1576,10 @@
   },
   {
     "type": "obsolete",
+    "named": false
+  },
+  {
+    "type": "optional",
     "named": false
   },
   {

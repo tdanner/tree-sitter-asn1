@@ -37,3 +37,67 @@ END
           (object_identifier_value
             (identifier)
             (number)))))))
+
+==========================
+SMIv1 trap type
+==========================
+
+XUPS-MIB DEFINITIONS ::= BEGIN
+
+xupstbControlOff TRAP-TYPE
+   ENTERPRISE xupsTrapBasic
+   DESCRIPTION
+"The UPS output power will turn off in a number of
+seconds equal to upsControlOutputOffTrapDelay."
+   ::= 1
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (trap_type_assignment
+          (identifier)
+          (enterprise_clause
+            (identifier))
+          (description_clause
+            (string))
+          (number))))))
+
+==========================
+SMIv1 trap type with VARIABLES
+==========================
+
+XUPS-MIB DEFINITIONS ::= BEGIN
+
+xupstdControlOff TRAP-TYPE
+   ENTERPRISE xupsTrapDefined
+   VARIABLES   { xupsAlarmID,  xupsAlarmDescr, xupsTrapMessage }
+   DESCRIPTION
+"The UPS output power will turn off."
+   ::= 1
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (trap_type_assignment
+          (identifier)
+          (enterprise_clause
+            (identifier))
+          (variables_clause
+            (identifier)
+            (identifier)
+            (identifier))
+          (description_clause
+            (string))
+          (number))))))
