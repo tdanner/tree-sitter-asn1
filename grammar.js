@@ -39,7 +39,7 @@ export default grammar({
 
     symbol: ($) => /[A-Za-z][A-Za-z0-9_-]*/,
     identifier: ($) => /[A-Za-z][A-Za-z0-9_-]*/,
-    number: ($) => /\d+/,
+    number: ($) => /-?\d+/,
     string: ($) => /"([^"\\]|\\.)*"/,
 
     exports: ($) =>
