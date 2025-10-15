@@ -122,3 +122,25 @@ CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
 END
 
 ---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string))
+            (index_clause
+              (identifier)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))

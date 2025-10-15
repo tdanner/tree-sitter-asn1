@@ -141,6 +141,21 @@
     }
   },
   {
+    "type": "index_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "last_updated_clause",
     "named": true,
     "fields": {},
@@ -399,6 +414,16 @@
         "types": [
           {
             "type": "description_clause",
+            "named": true
+          }
+        ]
+      },
+      "index": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "index_clause",
             "named": true
           }
         ]
@@ -780,6 +805,10 @@
   },
   {
     "type": "IMPORTS",
+    "named": false
+  },
+  {
+    "type": "INDEX",
     "named": false
   },
   {

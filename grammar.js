@@ -104,6 +104,7 @@ export default grammar({
         field("status", $.status_clause),
         field("description", $.description_clause),
         optional(field("reference", $.reference_clause)),
+        optional(field("index", $.index_clause)),
       ),
 
     units_clause: ($) => seq("UNITS", $.string),
@@ -117,6 +118,15 @@ export default grammar({
           "read-write",
           "read-create"
         )
+      ),
+    
+    index_clause: ($) =>
+      seq(
+        "INDEX",
+        "{",
+        $.identifier,
+        repeat(seq(",", $.identifier)),
+        "}"
       ),
 
     _module_identity_clauses: ($) =>
