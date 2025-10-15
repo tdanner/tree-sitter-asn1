@@ -28,6 +28,10 @@
           "named": true
         },
         {
+          "type": "object_identity_assignment",
+          "named": true
+        },
+        {
           "type": "object_type_assignment",
           "named": true
         },
@@ -660,6 +664,56 @@
     }
   },
   {
+    "type": "object_identity_assignment",
+    "named": true,
+    "fields": {
+      "description": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "description_clause",
+            "named": true
+          }
+        ]
+      },
+      "reference": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "reference_clause",
+            "named": true
+          }
+        ]
+      },
+      "status": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "status_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "object_identifier_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "object_type_assignment",
     "named": true,
     "fields": {},
@@ -847,7 +901,7 @@
         "required": true,
         "types": [
           {
-            "type": "identifier",
+            "type": "basetype",
             "named": true
           }
         ]
@@ -1209,6 +1263,10 @@
   },
   {
     "type": "OBJECT-GROUP",
+    "named": false
+  },
+  {
+    "type": "OBJECT-IDENTITY",
     "named": false
   },
   {

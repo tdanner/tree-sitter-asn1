@@ -175,22 +175,28 @@ END
             (sequence_type
               (sequence_field
                 (identifier)
-                (identifier))
+                (basetype
+                  (identifier)))
               (sequence_field
                 (identifier)
-                (identifier))
+                (basetype
+                  (identifier)))
               (sequence_field
                 (identifier)
-                (identifier))
+                (basetype
+                  (identifier)))
               (sequence_field
                 (identifier)
-                (identifier))
+                (basetype
+                  (identifier)))
               (sequence_field
                 (identifier)
-                (identifier))
+                (basetype
+                  (identifier)))
               (sequence_field
                 (identifier)
-                (identifier)))))))))
+                (basetype
+                  (identifier))))))))))
 
 =========================
 object with default value
@@ -230,6 +236,36 @@ END
               (string))
             (defval_clause
               (identifier)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
+===============
+object identity
+===============
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+jnxProducts OBJECT-IDENTITY
+    STATUS  current
+    DESCRIPTION
+            "The root of Juniper's Product OIDs."
+    ::= { juniperMIB 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_identity_assignment
+          (identifier)
+          (status_clause)
+          (description_clause
+            (string))
           (object_identifier_value
             (identifier)
             (number)))))))

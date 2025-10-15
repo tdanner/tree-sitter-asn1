@@ -64,6 +64,7 @@ export default grammar({
         $.module_identity_assignment,
         $.module_compliance_assignment,
         $.object_group_assignment,
+        $.object_identity_assignment,
         $.object_identifier_assignment,
         $.object_type_assignment,
         $.notification_type_assignment,
@@ -109,7 +110,7 @@ export default grammar({
         $.identifier,
         repeat(seq(",", $.identifier)),
         optional(","),
-        "}"
+        "}",
       ),
 
     compliance_object: ($) =>
@@ -128,8 +129,8 @@ export default grammar({
           "accessible-for-notify",
           "read-only",
           "read-write",
-          "read-create"
-        )
+          "read-create",
+        ),
       ),
 
     object_group_assignment: ($) =>
@@ -144,13 +145,19 @@ export default grammar({
         $.object_identifier_value,
       ),
 
-    object_identifier_assignment: ($) =>
+    object_identity_assignment: ($) =>
       seq(
         $.identifier,
-        "OBJECT IDENTIFIER",
+        "OBJECT-IDENTITY",
+        field("status", $.status_clause),
+        field("description", $.description_clause),
+        optional(field("reference", $.reference_clause)),
         "::=",
         $.object_identifier_value,
       ),
+
+    object_identifier_assignment: ($) =>
+      seq($.identifier, "OBJECT IDENTIFIER", "::=", $.object_identifier_value),
 
     object_type_assignment: ($) =>
       seq(
@@ -179,13 +186,7 @@ export default grammar({
       ),
 
     objects_clause: ($) =>
-      seq(
-        "OBJECTS",
-        "{",
-        $.identifier,
-        repeat(seq(",", $.identifier)),
-        "}"
-      ),
+      seq("OBJECTS", "{", $.identifier, repeat(seq(",", $.identifier)), "}"),
 
     object_type_clauses: ($) =>
       seq(
@@ -208,26 +209,15 @@ export default grammar({
           "accessible-for-notify",
           "read-only",
           "read-write",
-          "read-create"
-        )
-      ),
-    
-    index_clause: ($) =>
-      seq(
-        "INDEX",
-        "{",
-        $.identifier,
-        repeat(seq(",", $.identifier)),
-        "}"
+          "read-create",
+        ),
       ),
 
+    index_clause: ($) =>
+      seq("INDEX", "{", $.identifier, repeat(seq(",", $.identifier)), "}"),
+
     defval_clause: ($) =>
-      seq(
-        "DEFVAL",
-        "{",
-        choice($.identifier, $.number, $.string),
-        "}"
-      ),
+      seq("DEFVAL", "{", choice($.identifier, $.number, $.string), "}"),
 
     _module_identity_clauses: ($) =>
       seq(
@@ -287,7 +277,10 @@ export default grammar({
 
     type: ($) =>
       choice(
-        seq($.basetype, optional(choice($.subtype_constraint, $.enum_constraint))),
+        seq(
+          $.basetype,
+          optional(choice($.subtype_constraint, $.enum_constraint)),
+        ),
         $.sequence_of_type,
         $.sequence_type,
       ),
@@ -298,19 +291,18 @@ export default grammar({
       seq(
         "SEQUENCE",
         "{",
-        optional(seq(
-          $.sequence_field,
-          repeat(seq(",", $.sequence_field)),
-          optional(",")
-        )),
-        "}"
+        optional(
+          seq(
+            $.sequence_field,
+            repeat(seq(",", $.sequence_field)),
+            optional(","),
+          ),
+        ),
+        "}",
       ),
 
     sequence_field: ($) =>
-      seq(
-        field("name", $.identifier),
-        field("type", $.identifier)
-      ),
+      seq(field("name", $.identifier), field("type", $.basetype)),
 
     basetype: ($) =>
       choice(
@@ -326,20 +318,13 @@ export default grammar({
     enum_constraint: ($) =>
       seq(
         "{",
-        optional(seq(
-          $.named_number,
-          repeat(seq(",", $.named_number)),
-          optional(",")
-        )),
-        "}"
+        optional(
+          seq($.named_number, repeat(seq(",", $.named_number)), optional(",")),
+        ),
+        "}",
       ),
 
     named_number: ($) =>
-      seq(
-        field("name", $.identifier),
-        "(",
-        field("value", $.number),
-        ")"
-      ),
+      seq(field("name", $.identifier), "(", field("value", $.number), ")"),
   },
 });
