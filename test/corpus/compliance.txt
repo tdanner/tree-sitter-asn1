@@ -243,3 +243,91 @@ END
           (object_identifier_value
             (identifier)
             (number)))))))
+
+==================
+agent capabilities
+==================
+
+CISCO-OPTICAL-MONITOR-CAPABILITY DEFINITIONS ::= BEGIN
+
+ciscoOpticalMonCapCatOSV08R0601 AGENT-CAPABILITIES
+    PRODUCT-RELEASE "Cisco CatOS 8.6(1)."
+    STATUS          current
+    DESCRIPTION     "CISCO-OPTICAL-MONITOR-MIB capabilities."
+
+    SUPPORTS        CISCO-OPTICAL-MONITOR-MIB
+    INCLUDES        {
+                        cOpticalMIBMonGroup,
+                        cOpticalMIBThresholdGroup
+                    }
+    
+    VARIATION       cOpticalMonEnable
+    SYNTAX          BITS { all(0) }
+    DESCRIPTION
+        "The enumerated values supported are all those
+        defined at the time this clause was written."
+
+    VARIATION       cOpticalParamHighAlarmSev
+    SYNTAX          INTEGER  {
+                        critical(1),
+                        major(2),
+                        minor(3)
+                    }
+    DESCRIPTION
+        "Only limited set of enumerated values
+        are supported."
+
+    ::= { ciscoOpticalMonitorCapability 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (agent_capabilities_assignment
+          (identifier)
+          (product_release_clause
+            (string))
+          (status_clause)
+          (description_clause
+            (string))
+          (supports_clause
+            (identifier))
+          (includes_clause
+            (identifier)
+            (identifier))
+          (variation_clause
+            (identifier)
+            (syntax_clause
+              (type
+                (basetype)
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number)))))
+            (description_clause
+              (string)))
+          (variation_clause
+            (identifier)
+            (syntax_clause
+              (type
+                (basetype)
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number)))))
+            (description_clause
+              (string)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))

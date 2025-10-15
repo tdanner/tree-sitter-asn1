@@ -1,5 +1,76 @@
 [
   {
+    "type": "access_clause",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "agent_capabilities_assignment",
+    "named": true,
+    "fields": {
+      "description": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "description_clause",
+            "named": true
+          }
+        ]
+      },
+      "reference": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "reference_clause",
+            "named": true
+          }
+        ]
+      },
+      "status": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "status_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "includes_clause",
+          "named": true
+        },
+        {
+          "type": "object_identifier_value",
+          "named": true
+        },
+        {
+          "type": "product_release_clause",
+          "named": true
+        },
+        {
+          "type": "supports_clause",
+          "named": true
+        },
+        {
+          "type": "variation_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "assignment",
     "named": true,
     "fields": {},
@@ -7,6 +78,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "agent_capabilities_assignment",
+          "named": true
+        },
         {
           "type": "module_compliance_assignment",
           "named": true
@@ -297,6 +372,21 @@
       "types": [
         {
           "type": "symbols_from_module",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "includes_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
           "named": true
         }
       ]
@@ -1028,6 +1118,21 @@
     }
   },
   {
+    "type": "product_release_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "reference_clause",
     "named": true,
     "fields": {},
@@ -1141,6 +1246,21 @@
     "type": "status_clause",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "supports_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "symbol",
@@ -1375,6 +1495,37 @@
     }
   },
   {
+    "type": "variation_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "description_clause",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "syntax_clause",
+          "named": true
+        },
+        {
+          "type": "write_syntax_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "write_syntax_clause",
     "named": true,
     "fields": {},
@@ -1411,6 +1562,10 @@
   },
   {
     "type": "ACCESS",
+    "named": false
+  },
+  {
+    "type": "AGENT-CAPABILITIES",
     "named": false
   },
   {
@@ -1475,6 +1630,10 @@
   },
   {
     "type": "IMPORTS",
+    "named": false
+  },
+  {
+    "type": "INCLUDES",
     "named": false
   },
   {
@@ -1562,6 +1721,10 @@
     "named": false
   },
   {
+    "type": "PRODUCT-RELEASE",
+    "named": false
+  },
+  {
     "type": "REFERENCE",
     "named": false
   },
@@ -1575,6 +1738,10 @@
   },
   {
     "type": "STATUS",
+    "named": false
+  },
+  {
+    "type": "SUPPORTS",
     "named": false
   },
   {
@@ -1595,6 +1762,10 @@
   },
   {
     "type": "VARIABLES",
+    "named": false
+  },
+  {
+    "type": "VARIATION",
     "named": false
   },
   {

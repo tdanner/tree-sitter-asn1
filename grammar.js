@@ -70,6 +70,7 @@ export default grammar({
         $.module_compliance_assignment,
         $.object_group_assignment,
         $.notification_group_assignment,
+        $.agent_capabilities_assignment,
         $.object_identity_assignment,
         $.object_identifier_assignment,
         $.object_type_assignment,
@@ -177,6 +178,58 @@ export default grammar({
         optional(field("reference", $.reference_clause)),
         "::=",
         $.object_identifier_value,
+      ),
+
+    agent_capabilities_assignment: ($) =>
+      seq(
+        $.identifier,
+        "AGENT-CAPABILITIES",
+        $.product_release_clause,
+        field("status", $.status_clause),
+        field("description", $.description_clause),
+        optional(field("reference", $.reference_clause)),
+        $.supports_clause,
+        $.includes_clause,
+        repeat($.variation_clause),
+        "::=",
+        $.object_identifier_value,
+      ),
+
+    product_release_clause: ($) => seq("PRODUCT-RELEASE", $.string),
+
+    supports_clause: ($) => seq("SUPPORTS", $.identifier),
+
+    includes_clause: ($) =>
+      seq(
+        "INCLUDES",
+        "{",
+        $.identifier,
+        repeat(seq(",", $.identifier)),
+        optional(","),
+        "}",
+      ),
+
+    variation_clause: ($) =>
+      seq(
+        "VARIATION",
+        $.identifier,
+        optional($.syntax_clause),
+        optional($.write_syntax_clause),
+        optional($.access_clause),
+        $.description_clause,
+      ),
+
+    access_clause: ($) =>
+      seq(
+        "ACCESS",
+        choice(
+          "not-accessible",
+          "accessible-for-notify",
+          "read-only",
+          "read-write",
+          "read-create",
+          "write-only",
+        ),
       ),
 
     notifications_clause: ($) =>
