@@ -68,19 +68,6 @@
           "value": "BEGIN"
         },
         {
-          "type": "SYMBOL",
-          "name": "module_body"
-        },
-        {
-          "type": "STRING",
-          "value": "END"
-        }
-      ]
-    },
-    "module_body": {
-      "type": "SEQ",
-      "members": [
-        {
           "type": "CHOICE",
           "members": [
             {
@@ -105,11 +92,15 @@
           ]
         },
         {
-          "type": "REPEAT1",
+          "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
             "name": "assignment"
           }
+        },
+        {
+          "type": "STRING",
+          "value": "END"
         }
       ]
     },

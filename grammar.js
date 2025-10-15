@@ -12,10 +12,7 @@ export default grammar({
 
   extras: ($) => [/\s/, $.comment],
 
-  conflicts: ($) => [
-    [$.symbol, $.identifier],
-    [$.compliance_module]
-  ],
+  conflicts: ($) => [[$.symbol, $.identifier], [$.compliance_module]],
 
   rules: {
     source_file: ($) => $.module_definition,
@@ -33,12 +30,11 @@ export default grammar({
         "DEFINITIONS",
         "::=",
         "BEGIN",
-        $.module_body,
+        optional($.exports),
+        optional($.imports),
+        repeat($.assignment),
         "END",
       ),
-
-    module_body: ($) =>
-      seq(optional($.exports), optional($.imports), repeat1($.assignment)),
 
     symbol: ($) => /[A-Za-z][A-Za-z0-9_-]*/,
     identifier: ($) => /[A-Za-z][A-Za-z0-9_-]*/,
@@ -98,10 +94,7 @@ export default grammar({
         field("status", $.status_clause),
         field("description", $.description_clause),
         optional(field("reference", $.reference_clause)),
-        repeat(choice(
-          $.compliance_module,
-          $.compliance_object
-        )),
+        repeat(choice($.compliance_module, $.compliance_object)),
         "::=",
         $.object_identifier_value,
       ),
@@ -110,11 +103,13 @@ export default grammar({
       seq(
         "MODULE",
         optional($.module_identifier),
-        repeat(choice(
-          $.mandatory_groups_clause,
-          $.compliance_group,
-          $.compliance_object
-        )),
+        repeat(
+          choice(
+            $.mandatory_groups_clause,
+            $.compliance_group,
+            $.compliance_object,
+          ),
+        ),
       ),
 
     mandatory_groups_clause: ($) =>
@@ -127,12 +122,7 @@ export default grammar({
         "}",
       ),
 
-    compliance_group: ($) =>
-      seq(
-        "GROUP",
-        $.identifier,
-        $.description_clause,
-      ),
+    compliance_group: ($) => seq("GROUP", $.identifier, $.description_clause),
 
     compliance_object: ($) =>
       seq(
@@ -285,7 +275,7 @@ export default grammar({
       ),
 
     enterprise_clause: ($) => seq("ENTERPRISE", $.identifier),
-    
+
     variables_clause: ($) =>
       seq("VARIABLES", "{", $.identifier, repeat(seq(",", $.identifier)), "}"),
 
@@ -328,22 +318,13 @@ export default grammar({
       ),
 
     index_clause: ($) =>
-      seq(
-        "INDEX",
-        "{",
-        $.index_value,
-        repeat(seq(",", $.index_value)),
-        "}",
-      ),
+      seq("INDEX", "{", $.index_value, repeat(seq(",", $.index_value)), "}"),
 
-    index_value: ($) =>
-      seq(optional("IMPLIED"), $.identifier),
+    index_value: ($) => seq(optional("IMPLIED"), $.identifier),
 
-    augments_clause: ($) =>
-      seq("AUGMENTS", "{", $.identifier, "}"),
+    augments_clause: ($) => seq("AUGMENTS", "{", $.identifier, "}"),
 
-    defval_clause: ($) =>
-      seq("DEFVAL", "{", $._defval_value, "}"),
+    defval_clause: ($) => seq("DEFVAL", "{", $._defval_value, "}"),
 
     _defval_value: ($) =>
       choice(
@@ -353,7 +334,7 @@ export default grammar({
         $.hex_string,
         $.binary_string,
         seq("{", repeat(seq($.identifier, optional(","))), "}"),
-        seq("{", $.number, repeat($.number), "}")
+        seq("{", $.number, repeat($.number), "}"),
       ),
 
     _module_identity_clauses: ($) =>
@@ -407,7 +388,10 @@ export default grammar({
 
     display_hint_clause: ($) => seq("DISPLAY-HINT", $.string),
     status_clause: ($) =>
-      seq("STATUS", choice("current", "deprecated", "obsolete", "mandatory", "optional")),
+      seq(
+        "STATUS",
+        choice("current", "deprecated", "obsolete", "mandatory", "optional"),
+      ),
     reference_clause: ($) => seq("REFERENCE", $.string),
 
     syntax_clause: ($) => seq("SYNTAX", $.type),
@@ -467,7 +451,11 @@ export default grammar({
       seq(
         "{",
         optional(
-          seq($.named_number, repeat(seq(optional(","), $.named_number)), optional(",")),
+          seq(
+            $.named_number,
+            repeat(seq(optional(","), $.named_number)),
+            optional(","),
+          ),
         ),
         "}",
       ),

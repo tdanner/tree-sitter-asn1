@@ -36,34 +36,33 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (module_compliance_assignment
-          (identifier)
-          (status_clause)
-          (description_clause
-            (string))
-          (compliance_module
-            (comment)
-            (mandatory_groups_clause
-              (identifier)
-              (identifier)
-              (identifier)
-              (identifier)
-              (identifier))
-            (compliance_object
-              (identifier)
-              (min_access_clause)
-              (description_clause
-                (string)))
-            (compliance_object
-              (identifier)
-              (min_access_clause)
-              (description_clause
-                (string))))
-          (object_identifier_value
+    (assignment
+      (module_compliance_assignment
+        (identifier)
+        (status_clause)
+        (description_clause
+          (string))
+        (compliance_module
+          (comment)
+          (mandatory_groups_clause
             (identifier)
-            (number)))))))
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier))
+          (compliance_object
+            (identifier)
+            (min_access_clause)
+            (description_clause
+              (string)))
+          (compliance_object
+            (identifier)
+            (min_access_clause)
+            (description_clause
+              (string))))
+        (object_identifier_value
+          (identifier)
+          (number))))))
 
 =========================================
 module compliance with OBJECT SYNTAX refinement
@@ -92,25 +91,24 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (module_compliance_assignment
+    (assignment
+      (module_compliance_assignment
+        (identifier)
+        (status_clause)
+        (description_clause
+          (string))
+        (compliance_object
           (identifier)
-          (status_clause)
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))
+              (subtype_constraint)))
           (description_clause
-            (string))
-          (compliance_object
-            (identifier)
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))
-                (subtype_constraint)))
-            (description_clause
-              (string)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+            (string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
 
 ============
 object group
@@ -145,27 +143,26 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_group_assignment
+    (assignment
+      (object_group_assignment
+        (identifier)
+        (objects_clause
           (identifier)
-          (objects_clause
-            (identifier)
-            (identifier)
-            (identifier)
-            (identifier)
-            (comment)
-            (comment)
-            (comment)
-            (comment)
-            (comment)
-            (comment))
-          (status_clause)
-          (description_clause
-            (string))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (identifier)
+          (identifier)
+          (identifier)
+          (comment)
+          (comment)
+          (comment)
+          (comment)
+          (comment)
+          (comment))
+        (status_clause)
+        (description_clause
+          (string))
+        (object_identifier_value
+          (identifier)
+          (number))))))
 
 ============================================
 object compliance with WRITE-SYNTAX refinement
@@ -198,51 +195,50 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (module_compliance_assignment
-          (identifier)
-          (status_clause)
-          (description_clause
-            (string))
-          (compliance_module
-            (mandatory_groups_clause
-              (identifier))
-            (compliance_object
-              (identifier)
-              (syntax_clause
-                (type
-                  (basetype
-                    (identifier))
-                  (enum_constraint
-                    (named_number
-                      (identifier)
-                      (number))
-                    (named_number
-                      (identifier)
-                      (number)))))
-              (write_syntax_clause
-                (type
-                  (basetype
-                    (identifier))
-                  (enum_constraint
-                    (named_number
-                      (identifier)
-                      (number))
-                    (named_number
-                      (identifier)
-                      (number))
-                    (named_number
-                      (identifier)
-                      (number))
-                    (named_number
-                      (identifier)
-                      (number)))))
-              (description_clause
-                (string))))
-          (object_identifier_value
+    (assignment
+      (module_compliance_assignment
+        (identifier)
+        (status_clause)
+        (description_clause
+          (string))
+        (compliance_module
+          (mandatory_groups_clause
+            (identifier))
+          (compliance_object
             (identifier)
-            (number)))))))
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number)))))
+            (write_syntax_clause
+              (type
+                (basetype
+                  (identifier))
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number)))))
+            (description_clause
+              (string))))
+        (object_identifier_value
+          (identifier)
+          (number))))))
 
 ==================
 agent capabilities
@@ -286,48 +282,47 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (agent_capabilities_assignment
+    (assignment
+      (agent_capabilities_assignment
+        (identifier)
+        (product_release_clause
+          (string))
+        (status_clause)
+        (description_clause
+          (string))
+        (supports_clause
+          (identifier))
+        (includes_clause
           (identifier)
-          (product_release_clause
-            (string))
-          (status_clause)
+          (identifier))
+        (variation_clause
+          (identifier)
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number)))))
           (description_clause
-            (string))
-          (supports_clause
-            (identifier))
-          (includes_clause
-            (identifier)
-            (identifier))
-          (variation_clause
-            (identifier)
-            (syntax_clause
-              (type
-                (basetype)
-                (enum_constraint
-                  (named_number
-                    (identifier)
-                    (number)))))
-            (description_clause
-              (string)))
-          (variation_clause
-            (identifier)
-            (syntax_clause
-              (type
-                (basetype)
-                (enum_constraint
-                  (named_number
-                    (identifier)
-                    (number))
-                  (named_number
-                    (identifier)
-                    (number))
-                  (named_number
-                    (identifier)
-                    (number)))))
-            (description_clause
-              (string)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+            (string)))
+        (variation_clause
+          (identifier)
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number)))))
+          (description_clause
+            (string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))

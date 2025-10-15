@@ -14,13 +14,12 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_identifier_assignment
+    (assignment
+      (object_identifier_assignment
+        (identifier)
+        (object_identifier_value
           (identifier)
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 ===========
 object type
@@ -46,22 +45,21 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 =================
 object table type
@@ -85,22 +83,21 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (sequence_of_type
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (sequence_of_type
-                  (identifier))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 =================
 object entry type
@@ -126,25 +123,24 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
-          (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string))
-            (index_clause
-              (index_value
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
                 (identifier))))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (index_clause
+            (index_value
+              (identifier))))
+        (object_identifier_value
+          (identifier)
+          (number))))))
 
 =======================
 object entry with AUGMENTS
@@ -170,25 +166,23 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (augments_clause
+            (identifier)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string))
-            (augments_clause
-              (identifier)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
-
+          (number))))))
 
 ===========
 column list
@@ -212,36 +206,35 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (type_assignment
-          (symbol)
-          (type
-            (sequence_type
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier)))
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier)))
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier)))
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier)))
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier)))
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier))))))))))
+    (assignment
+      (type_assignment
+        (symbol)
+        (type
+          (sequence_type
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))))))))
 
 =========================
 object with default value
@@ -266,24 +259,23 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (identifier)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string))
-            (defval_clause
-              (identifier)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 ============================
 object with hex string defval
@@ -307,24 +299,23 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (hex_string)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string))
-            (defval_clause
-              (hex_string)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 ================================
 object with OID DEFVAL
@@ -348,26 +339,24 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (number)
+            (number)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string))
-            (defval_clause
-              (number)
-              (number)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
-
+          (number))))))
 
 =========================
 object with BITS type and set defval
@@ -391,33 +380,32 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number)))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (identifier)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype)
-                (enum_constraint
-                  (named_number
-                    (identifier)
-                    (number))
-                  (named_number
-                    (identifier)
-                    (number))
-                  (named_number
-                    (identifier)
-                    (number)))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string))
-            (defval_clause
-              (identifier)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 =============================================
 column list with underscores in field names
@@ -438,24 +426,23 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (type_assignment
-          (symbol)
-          (type
-            (sequence_type
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier)))
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier)))
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier))))))))))
+    (assignment
+      (type_assignment
+        (symbol)
+        (type
+          (sequence_type
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))))))))
 
 ===============
 object identity
@@ -476,16 +463,15 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_identity_assignment
+    (assignment
+      (object_identity_assignment
+        (identifier)
+        (status_clause)
+        (description_clause
+          (string))
+        (object_identifier_value
           (identifier)
-          (status_clause)
-          (description_clause
-            (string))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 ==========================
 object type with SMIv1 syntax (ACCESS and mandatory status)
@@ -508,23 +494,22 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))
+              (subtype_constraint)))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))
-                (subtype_constraint)))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 ==================================================
 object type with SMIv1 syntax without DESCRIPTION
@@ -545,20 +530,19 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype)
+              (subtype_constraint)))
+          (max_access_clause)
+          (status_clause))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype)
-                (subtype_constraint)))
-            (max_access_clause)
-            (status_clause))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 ========================================
 object type with write-only access
@@ -583,28 +567,27 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number)))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype)
-                (enum_constraint
-                  (named_number
-                    (identifier)
-                    (number))
-                  (named_number
-                    (identifier)
-                    (number)))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 ========================================
 object with lowercase hex and binary strings
@@ -635,44 +618,43 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (hex_string)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string))
-            (defval_clause
-              (hex_string)))
-          (object_identifier_value
-            (identifier)
-            (number))))
-      (assignment
-        (object_type_assignment
+          (number))))
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number)))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (binary_string)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype)
-                (enum_constraint
-                  (named_number
-                    (identifier)
-                    (number)))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string))
-            (defval_clause
-              (binary_string)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
+          (number))))))
 
 ========================================
 column list with constrained types
@@ -696,23 +678,22 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (type_assignment
-          (symbol)
-          (type
-            (sequence_type
-              (sequence_field
-                (identifier)
-                (basetype))
-              (sequence_field
-                (identifier)
-                (basetype
-                  (identifier))
-                (subtype_constraint))
-              (sequence_field
-                (identifier)
-                (basetype)))))))))
+    (assignment
+      (type_assignment
+        (symbol)
+        (type
+          (sequence_type
+            (sequence_field
+              (identifier)
+              (basetype))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier))
+              (subtype_constraint))
+            (sequence_field
+              (identifier)
+              (basetype))))))))
 
 =========================================
 object with line continuation in string
@@ -736,20 +717,18 @@ END
 (source_file
   (module_definition
     (module_identifier)
-    (module_body
-      (assignment
-        (object_type_assignment
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
           (identifier)
-          (object_type_clauses
-            (syntax_clause
-              (type
-                (basetype
-                  (identifier))))
-            (max_access_clause)
-            (status_clause)
-            (description_clause
-              (string)))
-          (object_identifier_value
-            (identifier)
-            (number)))))))
-
+          (number))))))

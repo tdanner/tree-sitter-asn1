@@ -60,20 +60,19 @@ END
 ---
 
 (source_file
-    (module_definition
+  (module_definition
     (module_identifier)
-    (module_body
-        (assignment
-        (module_identity_assignment
-            (identifier)
-            (last_updated_clause
-            (string))
-            (organization_clause
-            (string))
-            (contact_info_clause
-            (string))
-            (description_clause
-            (string))
-            (object_identifier_value
-            (identifier)
-            (number)))))))
+    (assignment
+      (module_identity_assignment
+        (identifier)
+        (last_updated_clause
+          (string))
+        (organization_clause
+          (string))
+        (contact_info_clause
+          (string))
+        (description_clause
+          (string))
+        (object_identifier_value
+          (identifier)
+          (number))))))

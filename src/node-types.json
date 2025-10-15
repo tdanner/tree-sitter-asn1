@@ -463,29 +463,6 @@
     "fields": {}
   },
   {
-    "type": "module_body",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "assignment",
-          "named": true
-        },
-        {
-          "type": "exports",
-          "named": true
-        },
-        {
-          "type": "imports",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "module_compliance_assignment",
     "named": true,
     "fields": {
@@ -552,7 +529,15 @@
       "required": true,
       "types": [
         {
-          "type": "module_body",
+          "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "exports",
+          "named": true
+        },
+        {
+          "type": "imports",
           "named": true
         },
         {
