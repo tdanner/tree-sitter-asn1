@@ -522,6 +522,18 @@
           "members": [
             {
               "type": "SYMBOL",
+              "name": "syntax_clause"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
               "name": "min_access_clause"
             },
             {
@@ -1137,6 +1149,22 @@
           "members": [
             {
               "type": "FIELD",
+              "name": "augments",
+              "content": {
+                "type": "SYMBOL",
+                "name": "augments_clause"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
               "name": "defval",
               "content": {
                 "type": "SYMBOL",
@@ -1261,6 +1289,27 @@
         {
           "type": "SYMBOL",
           "name": "identifier"
+        }
+      ]
+    },
+    "augments_clause": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "AUGMENTS"
+        },
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "}"
         }
       ]
     },

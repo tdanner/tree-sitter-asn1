@@ -131,6 +131,7 @@ export default grammar({
       seq(
         "OBJECT",
         $.identifier,
+        optional($.syntax_clause),
         optional($.min_access_clause),
         $.description_clause,
       ),
@@ -248,6 +249,7 @@ export default grammar({
         optional(field("description", $.description_clause)),
         optional(field("reference", $.reference_clause)),
         optional(field("index", $.index_clause)),
+        optional(field("augments", $.augments_clause)),
         optional(field("defval", $.defval_clause)),
       ),
 
@@ -275,6 +277,9 @@ export default grammar({
 
     index_value: ($) =>
       seq(optional("IMPLIED"), $.identifier),
+
+    augments_clause: ($) =>
+      seq("AUGMENTS", "{", $.identifier, "}"),
 
     defval_clause: ($) =>
       seq("DEFVAL", "{", $._defval_value, "}"),

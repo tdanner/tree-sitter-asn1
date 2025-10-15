@@ -65,6 +65,53 @@ END
             (identifier)
             (number)))))))
 
+=========================================
+module compliance with OBJECT SYNTAX refinement
+=========================================
+
+ARISTA-BGP4V2-MIB DEFINITIONS ::= BEGIN
+
+aristaBgp4V2StdMIBCompliance MODULE-COMPLIANCE
+    STATUS current
+    DESCRIPTION
+        "The compliance statement for entities which implement the
+         ARISTA-BGP4V2 MIB."
+
+    OBJECT aristaBgp4V2NlriLinkLocalNextHopAddr
+    SYNTAX InetAddress (SIZE(0|20))
+    DESCRIPTION
+        "This object is only present when RFC 2545 extensions for
+         IPv6 are supported by the implementation."
+
+    ::= { aristaBgp4V2Compliances 4 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (module_compliance_assignment
+          (identifier)
+          (status_clause)
+          (description_clause
+            (string))
+          (compliance_object
+            (identifier)
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))
+                (subtype_constraint)))
+            (description_clause
+              (string)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
 ============
 object group
 ============

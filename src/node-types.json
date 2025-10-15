@@ -55,6 +55,21 @@
     }
   },
   {
+    "type": "augments_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "basetype",
     "named": true,
     "fields": {},
@@ -129,6 +144,10 @@
         },
         {
           "type": "min_access_clause",
+          "named": true
+        },
+        {
+          "type": "syntax_clause",
           "named": true
         }
       ]
@@ -878,6 +897,16 @@
     "type": "object_type_clauses",
     "named": true,
     "fields": {
+      "augments": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "augments_clause",
+            "named": true
+          }
+        ]
+      },
       "defval": {
         "multiple": false,
         "required": false,
@@ -1355,6 +1384,10 @@
   },
   {
     "type": "ALL",
+    "named": false
+  },
+  {
+    "type": "AUGMENTS",
     "named": false
   },
   {

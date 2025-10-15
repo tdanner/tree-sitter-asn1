@@ -146,6 +146,49 @@ END
             (identifier)
             (number)))))))
 
+=======================
+object entry with AUGMENTS
+=======================
+
+ARISTA-BGP4V2-MIB DEFINITIONS ::= BEGIN
+
+aristaBgp4V2PeerErrorsEntry OBJECT-TYPE
+    SYNTAX     AristaBgp4V2PeerErrorsEntry
+    MAX-ACCESS not-accessible
+    STATUS     current
+    DESCRIPTION
+        "Each entry contains information about errors."
+    AUGMENTS {
+        aristaBgp4V2PeerEntry
+    }
+    ::= { aristaBgp4V2PeerErrorsTable 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string))
+            (augments_clause
+              (identifier)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
 ===========
 column list
 ===========
