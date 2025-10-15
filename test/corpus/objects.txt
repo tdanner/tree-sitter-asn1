@@ -516,3 +516,71 @@ END
             (identifier)
             (number)))))))
 
+========================================
+object with lowercase hex and binary strings
+========================================
+
+HUAWEI-BGP-VPN-MIB DEFINITIONS ::= BEGIN
+
+hwL3vpnVrfRTLimit OBJECT-TYPE
+   SYNTAX Integer32
+   MAX-ACCESS read-create
+   STATUS current
+   DESCRIPTION "Route target limit."
+   DEFVAL { '0'h }
+   ::= { hwL3vpnVrfEntry 5 }
+
+hwL3vpnVrfFlags OBJECT-TYPE
+   SYNTAX BITS { configured(0) }
+   MAX-ACCESS read-only
+   STATUS current
+   DESCRIPTION "VRF flags."
+   DEFVAL { '0'b }
+   ::= { hwL3vpnVrfEntry 6 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string))
+            (defval_clause
+              (hex_string)))
+          (object_identifier_value
+            (identifier)
+            (number))))
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype)
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number)))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string))
+            (defval_clause
+              (binary_string)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+

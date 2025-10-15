@@ -41,8 +41,8 @@ export default grammar({
     identifier: ($) => /[A-Za-z][A-Za-z0-9_-]*/,
     number: ($) => /-?\d+/,
     string: ($) => /"([^"\\]|\\.)*"/,
-    hex_string: ($) => /'[0-9A-Fa-f]*'H/,
-    binary_string: ($) => /'[01]*'B/,
+    hex_string: ($) => /'[0-9A-Fa-f]*'[Hh]/,
+    binary_string: ($) => /'[01]*'[Bb]/,
 
     exports: ($) =>
       choice(

@@ -131,11 +131,11 @@
     },
     "hex_string": {
       "type": "PATTERN",
-      "value": "'[0-9A-Fa-f]*'H"
+      "value": "'[0-9A-Fa-f]*'[Hh]"
     },
     "binary_string": {
       "type": "PATTERN",
-      "value": "'[01]*'B"
+      "value": "'[01]*'[Bb]"
     },
     "exports": {
       "type": "CHOICE",

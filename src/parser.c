@@ -2639,30 +2639,30 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
         '/', 12,
         ':', 39,
         ';', 529,
-        'A', 67,
-        'B', 107,
-        'C', 224,
-        'D', 95,
-        'E', 194,
-        'F', 260,
-        'G', 261,
-        'I', 191,
+        'A', 66,
+        'B', 106,
+        'C', 222,
+        'D', 94,
+        'E', 192,
+        'F', 258,
+        'G', 259,
+        'I', 189,
         'L', 45,
         'M', 43,
-        'N', 225,
+        'N', 223,
         'O', 62,
-        'R', 96,
-        'S', 97,
-        'T', 98,
-        'U', 195,
+        'R', 95,
+        'S', 96,
+        'T', 97,
+        'U', 193,
         'V', 44,
-        'a', 363,
-        'c', 431,
-        'd', 372,
-        'm', 353,
-        'n', 403,
-        'o', 360,
-        'r', 377,
+        'a', 361,
+        'c', 429,
+        'd', 370,
+        'm', 351,
+        'n', 401,
+        'o', 358,
+        'r', 375,
         '{', 541,
         '}', 542,
       );
@@ -2671,12 +2671,12 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (('0' <= lookahead && lookahead <= '9')) ADVANCE(522);
       END_STATE();
     case 1:
-      if (lookahead == ' ') ADVANCE(154);
-      if (lookahead == '-') ADVANCE(145);
+      if (lookahead == ' ') ADVANCE(152);
+      if (lookahead == '-') ADVANCE(144);
       if (lookahead == 'S') ADVANCE(563);
       END_STATE();
     case 2:
-      if (lookahead == ' ') ADVANCE(292);
+      if (lookahead == ' ') ADVANCE(290);
       END_STATE();
     case 3:
       ADVANCE_MAP(
@@ -2702,7 +2702,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead != 0) ADVANCE(4);
       END_STATE();
     case 5:
-      if (lookahead == '\'') ADVANCE(63);
+      if (lookahead == '\'') ADVANCE(433);
       if (lookahead == '0' ||
           lookahead == '1') ADVANCE(5);
       if (('2' <= lookahead && lookahead <= '9') ||
@@ -2710,7 +2710,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'f')) ADVANCE(6);
       END_STATE();
     case 6:
-      if (lookahead == '\'') ADVANCE(147);
+      if (lookahead == '\'') ADVANCE(434);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'F') ||
           ('a' <= lookahead && lookahead <= 'f')) ADVANCE(6);
@@ -2746,14 +2746,14 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
         '-', 15,
         '/', 12,
         ':', 39,
-        'A', 66,
-        'D', 123,
+        'A', 65,
+        'D', 122,
         'M', 50,
-        'N', 241,
-        'O', 65,
-        'S', 301,
-        'T', 262,
-        'U', 195,
+        'N', 239,
+        'O', 64,
+        'S', 299,
+        'T', 260,
+        'U', 193,
         'V', 44,
         '{', 541,
       );
@@ -2791,41 +2791,41 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (('0' <= lookahead && lookahead <= '9')) ADVANCE(522);
       END_STATE();
     case 17:
-      if (lookahead == '-') ADVANCE(365);
+      if (lookahead == '-') ADVANCE(363);
       END_STATE();
     case 18:
-      if (lookahead == '-') ADVANCE(387);
+      if (lookahead == '-') ADVANCE(146);
       END_STATE();
     case 19:
-      if (lookahead == '-') ADVANCE(144);
+      if (lookahead == '-') ADVANCE(385);
       END_STATE();
     case 20:
-      if (lookahead == '-') ADVANCE(144);
-      if (lookahead == 'S') ADVANCE(555);
-      END_STATE();
-    case 21:
-      if (lookahead == '-') ADVANCE(69);
-      END_STATE();
-    case 22:
-      if (lookahead == '-') ADVANCE(148);
-      END_STATE();
-    case 23:
-      if (lookahead == '-') ADVANCE(359);
-      END_STATE();
-    case 24:
       if (lookahead == '-') ADVANCE(143);
       END_STATE();
+    case 21:
+      if (lookahead == '-') ADVANCE(143);
+      if (lookahead == 'S') ADVANCE(555);
+      END_STATE();
+    case 22:
+      if (lookahead == '-') ADVANCE(68);
+      END_STATE();
+    case 23:
+      if (lookahead == '-') ADVANCE(357);
+      END_STATE();
+    case 24:
+      if (lookahead == '-') ADVANCE(142);
+      END_STATE();
     case 25:
-      if (lookahead == '-') ADVANCE(402);
+      if (lookahead == '-') ADVANCE(400);
       END_STATE();
     case 26:
-      if (lookahead == '-') ADVANCE(78);
+      if (lookahead == '-') ADVANCE(77);
       END_STATE();
     case 27:
       if (lookahead == '-') ADVANCE(47);
       END_STATE();
     case 28:
-      if (lookahead == '-') ADVANCE(300);
+      if (lookahead == '-') ADVANCE(298);
       END_STATE();
     case 29:
       if (lookahead == '-') ADVANCE(15);
@@ -2895,10 +2895,10 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (('A' <= lookahead && lookahead <= 'Z')) ADVANCE(466);
       END_STATE();
     case 36:
-      if (lookahead == '-') ADVANCE(333);
+      if (lookahead == '-') ADVANCE(331);
       END_STATE();
     case 37:
-      if (lookahead == '-') ADVANCE(156);
+      if (lookahead == '-') ADVANCE(154);
       END_STATE();
     case 38:
       if (lookahead == '-') ADVANCE(61);
@@ -2910,170 +2910,169 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '=') ADVANCE(469);
       END_STATE();
     case 41:
-      if (lookahead == 'A') ADVANCE(64);
+      if (lookahead == 'A') ADVANCE(63);
       END_STATE();
     case 42:
-      if (lookahead == 'A') ADVANCE(347);
+      if (lookahead == 'A') ADVANCE(345);
       END_STATE();
     case 43:
-      if (lookahead == 'A') ADVANCE(203);
-      if (lookahead == 'I') ADVANCE(221);
-      if (lookahead == 'O') ADVANCE(87);
+      if (lookahead == 'A') ADVANCE(201);
+      if (lookahead == 'I') ADVANCE(219);
+      if (lookahead == 'O') ADVANCE(86);
       END_STATE();
     case 44:
-      if (lookahead == 'A') ADVANCE(263);
+      if (lookahead == 'A') ADVANCE(261);
       END_STATE();
     case 45:
-      if (lookahead == 'A') ADVANCE(289);
+      if (lookahead == 'A') ADVANCE(287);
       END_STATE();
     case 46:
-      if (lookahead == 'A') ADVANCE(343);
+      if (lookahead == 'A') ADVANCE(341);
       END_STATE();
     case 47:
-      if (lookahead == 'A') ADVANCE(81);
+      if (lookahead == 'A') ADVANCE(80);
       END_STATE();
     case 48:
-      if (lookahead == 'A') ADVANCE(182);
+      if (lookahead == 'A') ADVANCE(180);
       END_STATE();
     case 49:
-      if (lookahead == 'A') ADVANCE(247);
+      if (lookahead == 'A') ADVANCE(245);
       END_STATE();
     case 50:
-      if (lookahead == 'A') ADVANCE(341);
-      if (lookahead == 'I') ADVANCE(221);
-      if (lookahead == 'O') ADVANCE(91);
+      if (lookahead == 'A') ADVANCE(339);
+      if (lookahead == 'I') ADVANCE(219);
+      if (lookahead == 'O') ADVANCE(90);
       END_STATE();
     case 51:
-      if (lookahead == 'A') ADVANCE(184);
+      if (lookahead == 'A') ADVANCE(182);
       END_STATE();
     case 52:
-      if (lookahead == 'A') ADVANCE(306);
+      if (lookahead == 'A') ADVANCE(304);
       END_STATE();
     case 53:
-      if (lookahead == 'A') ADVANCE(309);
+      if (lookahead == 'A') ADVANCE(307);
       END_STATE();
     case 54:
-      if (lookahead == 'A') ADVANCE(71);
+      if (lookahead == 'A') ADVANCE(70);
       END_STATE();
     case 55:
-      if (lookahead == 'A') ADVANCE(319);
+      if (lookahead == 'A') ADVANCE(317);
       END_STATE();
     case 56:
-      if (lookahead == 'A') ADVANCE(208);
+      if (lookahead == 'A') ADVANCE(206);
       END_STATE();
     case 57:
-      if (lookahead == 'A') ADVANCE(216);
+      if (lookahead == 'A') ADVANCE(214);
       END_STATE();
     case 58:
-      if (lookahead == 'A') ADVANCE(325);
+      if (lookahead == 'A') ADVANCE(323);
       END_STATE();
     case 59:
-      if (lookahead == 'A') ADVANCE(326);
+      if (lookahead == 'A') ADVANCE(324);
       END_STATE();
     case 60:
-      if (lookahead == 'A') ADVANCE(328);
+      if (lookahead == 'A') ADVANCE(326);
       END_STATE();
     case 61:
-      if (lookahead == 'A') ADVANCE(82);
+      if (lookahead == 'A') ADVANCE(81);
       END_STATE();
     case 62:
-      if (lookahead == 'B') ADVANCE(179);
-      if (lookahead == 'C') ADVANCE(313);
+      if (lookahead == 'B') ADVANCE(177);
+      if (lookahead == 'C') ADVANCE(311);
       if (lookahead == 'F') ADVANCE(591);
-      if (lookahead == 'R') ADVANCE(141);
+      if (lookahead == 'R') ADVANCE(140);
       END_STATE();
     case 63:
-      if (lookahead == 'B') ADVANCE(525);
-      if (lookahead == 'H') ADVANCE(524);
+      if (lookahead == 'B') ADVANCE(186);
       END_STATE();
     case 64:
-      if (lookahead == 'B') ADVANCE(188);
+      if (lookahead == 'B') ADVANCE(178);
       END_STATE();
     case 65:
-      if (lookahead == 'B') ADVANCE(180);
+      if (lookahead == 'C') ADVANCE(67);
       END_STATE();
     case 66:
-      if (lookahead == 'C') ADVANCE(68);
+      if (lookahead == 'C') ADVANCE(67);
+      if (lookahead == 'L') ADVANCE(179);
+      if (lookahead == 'U') ADVANCE(137);
       END_STATE();
     case 67:
-      if (lookahead == 'C') ADVANCE(68);
-      if (lookahead == 'L') ADVANCE(181);
-      if (lookahead == 'U') ADVANCE(138);
+      if (lookahead == 'C') ADVANCE(112);
       END_STATE();
     case 68:
-      if (lookahead == 'C') ADVANCE(113);
+      if (lookahead == 'C') ADVANCE(225);
+      if (lookahead == 'I') ADVANCE(92);
       END_STATE();
     case 69:
-      if (lookahead == 'C') ADVANCE(227);
-      if (lookahead == 'I') ADVANCE(93);
+      if (lookahead == 'C') ADVANCE(295);
       END_STATE();
     case 70:
-      if (lookahead == 'C') ADVANCE(297);
+      if (lookahead == 'C') ADVANCE(310);
       END_STATE();
     case 71:
-      if (lookahead == 'C') ADVANCE(312);
+      if (lookahead == 'C') ADVANCE(58);
       END_STATE();
     case 72:
-      if (lookahead == 'C') ADVANCE(58);
+      if (lookahead == 'C') ADVANCE(99);
       END_STATE();
     case 73:
       if (lookahead == 'C') ADVANCE(100);
       END_STATE();
     case 74:
-      if (lookahead == 'C') ADVANCE(101);
+      if (lookahead == 'C') ADVANCE(297);
       END_STATE();
     case 75:
-      if (lookahead == 'C') ADVANCE(299);
+      if (lookahead == 'C') ADVANCE(105);
       END_STATE();
     case 76:
-      if (lookahead == 'C') ADVANCE(106);
+      if (lookahead == 'C') ADVANCE(263);
       END_STATE();
     case 77:
-      if (lookahead == 'C') ADVANCE(265);
+      if (lookahead == 'C') ADVANCE(231);
       END_STATE();
     case 78:
-      if (lookahead == 'C') ADVANCE(233);
+      if (lookahead == 'C') ADVANCE(123);
       END_STATE();
     case 79:
-      if (lookahead == 'C') ADVANCE(124);
+      if (lookahead == 'C') ADVANCE(126);
       END_STATE();
     case 80:
-      if (lookahead == 'C') ADVANCE(127);
+      if (lookahead == 'C') ADVANCE(78);
       END_STATE();
     case 81:
       if (lookahead == 'C') ADVANCE(79);
       END_STATE();
     case 82:
-      if (lookahead == 'C') ADVANCE(80);
-      END_STATE();
-    case 83:
       if (lookahead == 'C') ADVANCE(60);
       END_STATE();
-    case 84:
+    case 83:
       if (lookahead == 'D') ADVANCE(471);
-      if (lookahead == 'T') ADVANCE(109);
+      if (lookahead == 'T') ADVANCE(108);
       END_STATE();
-    case 85:
+    case 84:
       if (lookahead == 'D') ADVANCE(568);
       END_STATE();
-    case 86:
+    case 85:
       if (lookahead == 'D') ADVANCE(572);
       END_STATE();
+    case 86:
+      if (lookahead == 'D') ADVANCE(328);
+      END_STATE();
     case 87:
-      if (lookahead == 'D') ADVANCE(330);
+      if (lookahead == 'D') ADVANCE(107);
+      if (lookahead == 'T') ADVANCE(111);
       END_STATE();
     case 88:
-      if (lookahead == 'D') ADVANCE(108);
-      if (lookahead == 'T') ADVANCE(112);
-      END_STATE();
-    case 89:
       if (lookahead == 'D') ADVANCE(53);
       END_STATE();
-    case 90:
+    case 89:
       if (lookahead == 'D') ADVANCE(55);
       END_STATE();
+    case 90:
+      if (lookahead == 'D') ADVANCE(337);
+      END_STATE();
     case 91:
-      if (lookahead == 'D') ADVANCE(339);
+      if (lookahead == 'D') ADVANCE(127);
       END_STATE();
     case 92:
       if (lookahead == 'D') ADVANCE(128);
@@ -3082,255 +3081,255 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'D') ADVANCE(129);
       END_STATE();
     case 94:
-      if (lookahead == 'D') ADVANCE(130);
+      if (lookahead == 'E') ADVANCE(131);
+      if (lookahead == 'I') ADVANCE(286);
       END_STATE();
     case 95:
-      if (lookahead == 'E') ADVANCE(132);
-      if (lookahead == 'I') ADVANCE(288);
+      if (lookahead == 'E') ADVANCE(133);
       END_STATE();
     case 96:
-      if (lookahead == 'E') ADVANCE(134);
+      if (lookahead == 'E') ADVANCE(255);
+      if (lookahead == 'T') ADVANCE(52);
+      if (lookahead == 'Y') ADVANCE(211);
       END_STATE();
     case 97:
-      if (lookahead == 'E') ADVANCE(257);
-      if (lookahead == 'T') ADVANCE(52);
-      if (lookahead == 'Y') ADVANCE(213);
-      END_STATE();
-    case 98:
-      if (lookahead == 'E') ADVANCE(344);
+      if (lookahead == 'E') ADVANCE(342);
       if (lookahead == 'R') ADVANCE(49);
       END_STATE();
-    case 99:
+    case 98:
       if (lookahead == 'E') ADVANCE(537);
       END_STATE();
-    case 100:
+    case 99:
       if (lookahead == 'E') ADVANCE(589);
       END_STATE();
-    case 101:
+    case 100:
       if (lookahead == 'E') ADVANCE(587);
       END_STATE();
-    case 102:
+    case 101:
       if (lookahead == 'E') ADVANCE(560);
       END_STATE();
-    case 103:
+    case 102:
       if (lookahead == 'E') ADVANCE(561);
       END_STATE();
-    case 104:
+    case 103:
       if (lookahead == 'E') ADVANCE(559);
       END_STATE();
-    case 105:
+    case 104:
       if (lookahead == 'E') ADVANCE(558);
       END_STATE();
-    case 106:
+    case 105:
       if (lookahead == 'E') ADVANCE(536);
       END_STATE();
+    case 106:
+      if (lookahead == 'E') ADVANCE(139);
+      if (lookahead == 'I') ADVANCE(300);
+      END_STATE();
     case 107:
-      if (lookahead == 'E') ADVANCE(140);
-      if (lookahead == 'I') ADVANCE(302);
+      if (lookahead == 'E') ADVANCE(340);
       END_STATE();
     case 108:
-      if (lookahead == 'E') ADVANCE(342);
+      if (lookahead == 'E') ADVANCE(262);
       END_STATE();
     case 109:
-      if (lookahead == 'E') ADVANCE(264);
+      if (lookahead == 'E') ADVANCE(69);
       END_STATE();
     case 110:
-      if (lookahead == 'E') ADVANCE(70);
+      if (lookahead == 'E') ADVANCE(84);
       END_STATE();
     case 111:
-      if (lookahead == 'E') ADVANCE(85);
+      if (lookahead == 'E') ADVANCE(141);
       END_STATE();
     case 112:
-      if (lookahead == 'E') ADVANCE(142);
+      if (lookahead == 'E') ADVANCE(288);
       END_STATE();
     case 113:
-      if (lookahead == 'E') ADVANCE(290);
+      if (lookahead == 'E') ADVANCE(85);
       END_STATE();
     case 114:
-      if (lookahead == 'E') ADVANCE(86);
+      if (lookahead == 'E') ADVANCE(270);
       END_STATE();
     case 115:
-      if (lookahead == 'E') ADVANCE(272);
+      if (lookahead == 'E') ADVANCE(216);
       END_STATE();
     case 116:
-      if (lookahead == 'E') ADVANCE(218);
+      if (lookahead == 'E') ADVANCE(256);
       END_STATE();
     case 117:
-      if (lookahead == 'E') ADVANCE(258);
+      if (lookahead == 'E') ADVANCE(210);
       END_STATE();
     case 118:
-      if (lookahead == 'E') ADVANCE(212);
+      if (lookahead == 'E') ADVANCE(257);
       END_STATE();
     case 119:
-      if (lookahead == 'E') ADVANCE(259);
-      END_STATE();
-    case 120:
-      if (lookahead == 'E') ADVANCE(296);
-      END_STATE();
-    case 121:
-      if (lookahead == 'E') ADVANCE(282);
-      END_STATE();
-    case 122:
-      if (lookahead == 'E') ADVANCE(21);
-      END_STATE();
-    case 123:
-      if (lookahead == 'E') ADVANCE(287);
-      END_STATE();
-    case 124:
-      if (lookahead == 'E') ADVANCE(293);
-      END_STATE();
-    case 125:
-      if (lookahead == 'E') ADVANCE(220);
-      END_STATE();
-    case 126:
-      if (lookahead == 'E') ADVANCE(75);
-      END_STATE();
-    case 127:
       if (lookahead == 'E') ADVANCE(294);
       END_STATE();
+    case 120:
+      if (lookahead == 'E') ADVANCE(280);
+      END_STATE();
+    case 121:
+      if (lookahead == 'E') ADVANCE(22);
+      END_STATE();
+    case 122:
+      if (lookahead == 'E') ADVANCE(285);
+      END_STATE();
+    case 123:
+      if (lookahead == 'E') ADVANCE(291);
+      END_STATE();
+    case 124:
+      if (lookahead == 'E') ADVANCE(218);
+      END_STATE();
+    case 125:
+      if (lookahead == 'E') ADVANCE(74);
+      END_STATE();
+    case 126:
+      if (lookahead == 'E') ADVANCE(292);
+      END_STATE();
+    case 127:
+      if (lookahead == 'E') ADVANCE(217);
+      END_STATE();
     case 128:
-      if (lookahead == 'E') ADVANCE(219);
+      if (lookahead == 'E') ADVANCE(213);
       END_STATE();
     case 129:
       if (lookahead == 'E') ADVANCE(215);
       END_STATE();
     case 130:
-      if (lookahead == 'E') ADVANCE(217);
+      if (lookahead == 'E') ADVANCE(212);
       END_STATE();
     case 131:
-      if (lookahead == 'E') ADVANCE(214);
+      if (lookahead == 'F') ADVANCE(164);
+      if (lookahead == 'S') ADVANCE(76);
       END_STATE();
     case 132:
-      if (lookahead == 'F') ADVANCE(166);
-      if (lookahead == 'S') ADVANCE(77);
+      if (lookahead == 'F') ADVANCE(221);
       END_STATE();
     case 133:
-      if (lookahead == 'F') ADVANCE(223);
+      if (lookahead == 'F') ADVANCE(114);
+      if (lookahead == 'V') ADVANCE(151);
       END_STATE();
     case 134:
-      if (lookahead == 'F') ADVANCE(115);
-      if (lookahead == 'V') ADVANCE(153);
+      if (lookahead == 'F') ADVANCE(150);
       END_STATE();
     case 135:
-      if (lookahead == 'F') ADVANCE(152);
+      if (lookahead == 'F') ADVANCE(162);
       END_STATE();
     case 136:
-      if (lookahead == 'F') ADVANCE(164);
+      if (lookahead == 'F') ADVANCE(175);
       END_STATE();
     case 137:
-      if (lookahead == 'F') ADVANCE(177);
+      if (lookahead == 'G') ADVANCE(190);
       END_STATE();
     case 138:
-      if (lookahead == 'G') ADVANCE(192);
-      END_STATE();
-    case 139:
       if (lookahead == 'G') ADVANCE(594);
       END_STATE();
-    case 140:
-      if (lookahead == 'G') ADVANCE(151);
+    case 139:
+      if (lookahead == 'G') ADVANCE(149);
       END_STATE();
-    case 141:
+    case 140:
       if (lookahead == 'G') ADVANCE(56);
       END_STATE();
+    case 141:
+      if (lookahead == 'G') ADVANCE(116);
+      END_STATE();
     case 142:
-      if (lookahead == 'G') ADVANCE(117);
+      if (lookahead == 'G') ADVANCE(265);
       END_STATE();
     case 143:
-      if (lookahead == 'G') ADVANCE(267);
+      if (lookahead == 'G') ADVANCE(271);
+      if (lookahead == 'T') ADVANCE(348);
       END_STATE();
     case 144:
-      if (lookahead == 'G') ADVANCE(273);
-      if (lookahead == 'T') ADVANCE(350);
+      if (lookahead == 'G') ADVANCE(272);
+      if (lookahead == 'I') ADVANCE(93);
+      if (lookahead == 'T') ADVANCE(349);
       END_STATE();
     case 145:
-      if (lookahead == 'G') ADVANCE(274);
-      if (lookahead == 'I') ADVANCE(94);
-      if (lookahead == 'T') ADVANCE(351);
-      END_STATE();
-    case 146:
       if (lookahead == 'G') ADVANCE(458);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(466);
       END_STATE();
+    case 146:
+      if (lookahead == 'H') ADVANCE(167);
+      END_STATE();
     case 147:
-      if (lookahead == 'H') ADVANCE(524);
+      if (lookahead == 'I') ADVANCE(134);
       END_STATE();
     case 148:
-      if (lookahead == 'H') ADVANCE(169);
+      if (lookahead == 'I') ADVANCE(350);
       END_STATE();
     case 149:
-      if (lookahead == 'I') ADVANCE(135);
+      if (lookahead == 'I') ADVANCE(194);
       END_STATE();
     case 150:
-      if (lookahead == 'I') ADVANCE(352);
+      if (lookahead == 'I') ADVANCE(71);
       END_STATE();
     case 151:
-      if (lookahead == 'I') ADVANCE(196);
+      if (lookahead == 'I') ADVANCE(289);
       END_STATE();
     case 152:
-      if (lookahead == 'I') ADVANCE(72);
+      if (lookahead == 'I') ADVANCE(91);
       END_STATE();
     case 153:
-      if (lookahead == 'I') ADVANCE(291);
+      if (lookahead == 'I') ADVANCE(254);
       END_STATE();
     case 154:
-      if (lookahead == 'I') ADVANCE(92);
+      if (lookahead == 'I') ADVANCE(202);
       END_STATE();
     case 155:
-      if (lookahead == 'I') ADVANCE(256);
-      END_STATE();
-    case 156:
-      if (lookahead == 'I') ADVANCE(204);
-      END_STATE();
-    case 157:
       if (lookahead == 'I') ADVANCE(41);
       END_STATE();
+    case 156:
+      if (lookahead == 'I') ADVANCE(110);
+      END_STATE();
+    case 157:
+      if (lookahead == 'I') ADVANCE(204);
+      END_STATE();
     case 158:
-      if (lookahead == 'I') ADVANCE(111);
+      if (lookahead == 'I') ADVANCE(293);
       END_STATE();
     case 159:
-      if (lookahead == 'I') ADVANCE(206);
-      END_STATE();
-    case 160:
-      if (lookahead == 'I') ADVANCE(295);
-      END_STATE();
-    case 161:
       if (lookahead == 'I') ADVANCE(57);
       END_STATE();
-    case 162:
+    case 160:
+      if (lookahead == 'I') ADVANCE(303);
+      END_STATE();
+    case 161:
       if (lookahead == 'I') ADVANCE(305);
       END_STATE();
+    case 162:
+      if (lookahead == 'I') ADVANCE(118);
+      END_STATE();
     case 163:
-      if (lookahead == 'I') ADVANCE(307);
+      if (lookahead == 'I') ADVANCE(228);
       END_STATE();
     case 164:
-      if (lookahead == 'I') ADVANCE(119);
-      END_STATE();
-    case 165:
-      if (lookahead == 'I') ADVANCE(230);
-      END_STATE();
-    case 166:
-      if (lookahead == 'I') ADVANCE(207);
+      if (lookahead == 'I') ADVANCE(205);
       if (lookahead == 'V') ADVANCE(48);
       END_STATE();
+    case 165:
+      if (lookahead == 'I') ADVANCE(309);
+      END_STATE();
+    case 166:
+      if (lookahead == 'I') ADVANCE(135);
+      END_STATE();
     case 167:
-      if (lookahead == 'I') ADVANCE(311);
+      if (lookahead == 'I') ADVANCE(207);
       END_STATE();
     case 168:
-      if (lookahead == 'I') ADVANCE(136);
+      if (lookahead == 'I') ADVANCE(321);
       END_STATE();
     case 169:
-      if (lookahead == 'I') ADVANCE(209);
+      if (lookahead == 'I') ADVANCE(229);
       END_STATE();
     case 170:
-      if (lookahead == 'I') ADVANCE(323);
+      if (lookahead == 'I') ADVANCE(230);
       END_STATE();
     case 171:
-      if (lookahead == 'I') ADVANCE(231);
+      if (lookahead == 'I') ADVANCE(232);
       END_STATE();
     case 172:
-      if (lookahead == 'I') ADVANCE(232);
+      if (lookahead == 'I') ADVANCE(233);
       END_STATE();
     case 173:
       if (lookahead == 'I') ADVANCE(234);
@@ -3339,179 +3338,179 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'I') ADVANCE(235);
       END_STATE();
     case 175:
-      if (lookahead == 'I') ADVANCE(236);
+      if (lookahead == 'I') ADVANCE(82);
       END_STATE();
     case 176:
-      if (lookahead == 'I') ADVANCE(237);
+      if (lookahead == 'I') ADVANCE(136);
       END_STATE();
     case 177:
-      if (lookahead == 'I') ADVANCE(83);
+      if (lookahead == 'J') ADVANCE(109);
       END_STATE();
     case 178:
-      if (lookahead == 'I') ADVANCE(137);
+      if (lookahead == 'J') ADVANCE(125);
       END_STATE();
     case 179:
-      if (lookahead == 'J') ADVANCE(110);
-      END_STATE();
-    case 180:
-      if (lookahead == 'J') ADVANCE(126);
-      END_STATE();
-    case 181:
       if (lookahead == 'L') ADVANCE(530);
       END_STATE();
-    case 182:
+    case 180:
       if (lookahead == 'L') ADVANCE(571);
       END_STATE();
-    case 183:
-      if (lookahead == 'L') ADVANCE(158);
-      if (lookahead == 'O') ADVANCE(271);
+    case 181:
+      if (lookahead == 'L') ADVANCE(156);
+      if (lookahead == 'O') ADVANCE(269);
       END_STATE();
-    case 184:
+    case 182:
       if (lookahead == 'L') ADVANCE(26);
       END_STATE();
-    case 185:
+    case 183:
       if (lookahead == 'L') ADVANCE(42);
       END_STATE();
-    case 186:
-      if (lookahead == 'L') ADVANCE(99);
+    case 184:
+      if (lookahead == 'L') ADVANCE(98);
       END_STATE();
-    case 187:
-      if (lookahead == 'L') ADVANCE(122);
-      END_STATE();
-    case 188:
+    case 185:
       if (lookahead == 'L') ADVANCE(121);
       END_STATE();
-    case 189:
-      if (lookahead == 'L') ADVANCE(161);
+    case 186:
+      if (lookahead == 'L') ADVANCE(120);
       END_STATE();
-    case 190:
+    case 187:
+      if (lookahead == 'L') ADVANCE(159);
+      END_STATE();
+    case 188:
       if (lookahead == 'M') ADVANCE(534);
       END_STATE();
+    case 189:
+      if (lookahead == 'M') ADVANCE(240);
+      if (lookahead == 'N') ADVANCE(87);
+      END_STATE();
+    case 190:
+      if (lookahead == 'M') ADVANCE(115);
+      END_STATE();
     case 191:
-      if (lookahead == 'M') ADVANCE(242);
-      if (lookahead == 'N') ADVANCE(88);
+      if (lookahead == 'M') ADVANCE(247);
       END_STATE();
     case 192:
-      if (lookahead == 'M') ADVANCE(116);
+      if (lookahead == 'N') ADVANCE(83);
+      if (lookahead == 'X') ADVANCE(246);
       END_STATE();
     case 193:
-      if (lookahead == 'M') ADVANCE(249);
+      if (lookahead == 'N') ADVANCE(165);
       END_STATE();
     case 194:
-      if (lookahead == 'N') ADVANCE(84);
-      if (lookahead == 'X') ADVANCE(248);
-      END_STATE();
-    case 195:
-      if (lookahead == 'N') ADVANCE(167);
-      END_STATE();
-    case 196:
       if (lookahead == 'N') ADVANCE(470);
       END_STATE();
-    case 197:
+    case 195:
       if (lookahead == 'N') ADVANCE(576);
       END_STATE();
-    case 198:
+    case 196:
       if (lookahead == 'N') ADVANCE(575);
       END_STATE();
+    case 197:
+      if (lookahead == 'N') ADVANCE(338);
+      END_STATE();
+    case 198:
+      if (lookahead == 'N') ADVANCE(21);
+      END_STATE();
     case 199:
-      if (lookahead == 'N') ADVANCE(340);
-      END_STATE();
-    case 200:
-      if (lookahead == 'N') ADVANCE(20);
-      END_STATE();
-    case 201:
       if (lookahead == 'N') ADVANCE(573);
       END_STATE();
-    case 202:
+    case 200:
       if (lookahead == 'N') ADVANCE(579);
       END_STATE();
-    case 203:
-      if (lookahead == 'N') ADVANCE(89);
+    case 201:
+      if (lookahead == 'N') ADVANCE(88);
       if (lookahead == 'X') ADVANCE(27);
       END_STATE();
+    case 202:
+      if (lookahead == 'N') ADVANCE(132);
+      END_STATE();
+    case 203:
+      if (lookahead == 'N') ADVANCE(308);
+      END_STATE();
     case 204:
-      if (lookahead == 'N') ADVANCE(133);
+      if (lookahead == 'N') ADVANCE(138);
       END_STATE();
     case 205:
-      if (lookahead == 'N') ADVANCE(310);
+      if (lookahead == 'N') ADVANCE(168);
       END_STATE();
     case 206:
-      if (lookahead == 'N') ADVANCE(139);
+      if (lookahead == 'N') ADVANCE(148);
       END_STATE();
     case 207:
-      if (lookahead == 'N') ADVANCE(170);
+      if (lookahead == 'N') ADVANCE(296);
       END_STATE();
     case 208:
-      if (lookahead == 'N') ADVANCE(150);
+      if (lookahead == 'N') ADVANCE(20);
       END_STATE();
     case 209:
-      if (lookahead == 'N') ADVANCE(298);
+      if (lookahead == 'N') ADVANCE(283);
       END_STATE();
     case 210:
-      if (lookahead == 'N') ADVANCE(19);
+      if (lookahead == 'N') ADVANCE(72);
       END_STATE();
     case 211:
-      if (lookahead == 'N') ADVANCE(285);
+      if (lookahead == 'N') ADVANCE(312);
       END_STATE();
     case 212:
       if (lookahead == 'N') ADVANCE(73);
       END_STATE();
     case 213:
-      if (lookahead == 'N') ADVANCE(314);
+      if (lookahead == 'N') ADVANCE(316);
       END_STATE();
     case 214:
-      if (lookahead == 'N') ADVANCE(74);
+      if (lookahead == 'N') ADVANCE(75);
       END_STATE();
     case 215:
-      if (lookahead == 'N') ADVANCE(318);
+      if (lookahead == 'N') ADVANCE(319);
       END_STATE();
     case 216:
-      if (lookahead == 'N') ADVANCE(76);
+      if (lookahead == 'N') ADVANCE(315);
       END_STATE();
     case 217:
-      if (lookahead == 'N') ADVANCE(321);
+      if (lookahead == 'N') ADVANCE(318);
       END_STATE();
     case 218:
-      if (lookahead == 'N') ADVANCE(317);
+      if (lookahead == 'N') ADVANCE(325);
       END_STATE();
     case 219:
-      if (lookahead == 'N') ADVANCE(320);
-      END_STATE();
-    case 220:
-      if (lookahead == 'N') ADVANCE(327);
-      END_STATE();
-    case 221:
       if (lookahead == 'N') ADVANCE(38);
       END_STATE();
-    case 222:
-      if (lookahead == 'O') ADVANCE(331);
+    case 220:
+      if (lookahead == 'O') ADVANCE(329);
       END_STATE();
-    case 223:
+    case 221:
       if (lookahead == 'O') ADVANCE(574);
       END_STATE();
+    case 222:
+      if (lookahead == 'O') ADVANCE(203);
+      END_STATE();
+    case 223:
+      if (lookahead == 'O') ADVANCE(301);
+      END_STATE();
     case 224:
-      if (lookahead == 'O') ADVANCE(205);
+      if (lookahead == 'O') ADVANCE(188);
       END_STATE();
     case 225:
-      if (lookahead == 'O') ADVANCE(303);
+      if (lookahead == 'O') ADVANCE(191);
       END_STATE();
     case 226:
-      if (lookahead == 'O') ADVANCE(190);
+      if (lookahead == 'O') ADVANCE(267);
       END_STATE();
     case 227:
-      if (lookahead == 'O') ADVANCE(193);
+      if (lookahead == 'O') ADVANCE(264);
       END_STATE();
     case 228:
-      if (lookahead == 'O') ADVANCE(269);
+      if (lookahead == 'O') ADVANCE(195);
       END_STATE();
     case 229:
-      if (lookahead == 'O') ADVANCE(266);
+      if (lookahead == 'O') ADVANCE(209);
       END_STATE();
     case 230:
-      if (lookahead == 'O') ADVANCE(197);
+      if (lookahead == 'O') ADVANCE(196);
       END_STATE();
     case 231:
-      if (lookahead == 'O') ADVANCE(211);
+      if (lookahead == 'O') ADVANCE(197);
       END_STATE();
     case 232:
       if (lookahead == 'O') ADVANCE(198);
@@ -3523,269 +3522,269 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'O') ADVANCE(200);
       END_STATE();
     case 235:
-      if (lookahead == 'O') ADVANCE(201);
+      if (lookahead == 'O') ADVANCE(208);
       END_STATE();
     case 236:
-      if (lookahead == 'O') ADVANCE(202);
+      if (lookahead == 'O') ADVANCE(333);
       END_STATE();
     case 237:
-      if (lookahead == 'O') ADVANCE(210);
+      if (lookahead == 'O') ADVANCE(334);
       END_STATE();
     case 238:
-      if (lookahead == 'O') ADVANCE(335);
-      END_STATE();
-    case 239:
       if (lookahead == 'O') ADVANCE(336);
       END_STATE();
+    case 239:
+      if (lookahead == 'O') ADVANCE(327);
+      END_STATE();
     case 240:
-      if (lookahead == 'O') ADVANCE(338);
+      if (lookahead == 'P') ADVANCE(181);
       END_STATE();
     case 241:
-      if (lookahead == 'O') ADVANCE(329);
-      END_STATE();
-    case 242:
-      if (lookahead == 'P') ADVANCE(183);
-      END_STATE();
-    case 243:
       if (lookahead == 'P') ADVANCE(543);
       END_STATE();
-    case 244:
+    case 242:
       if (lookahead == 'P') ADVANCE(554);
       END_STATE();
-    case 245:
+    case 243:
       if (lookahead == 'P') ADVANCE(553);
       END_STATE();
-    case 246:
-      if (lookahead == 'P') ADVANCE(185);
+    case 244:
+      if (lookahead == 'P') ADVANCE(183);
       END_STATE();
-    case 247:
+    case 245:
       if (lookahead == 'P') ADVANCE(28);
       END_STATE();
+    case 246:
+      if (lookahead == 'P') ADVANCE(226);
+      END_STATE();
+    case 247:
+      if (lookahead == 'P') ADVANCE(187);
+      END_STATE();
     case 248:
-      if (lookahead == 'P') ADVANCE(228);
+      if (lookahead == 'P') ADVANCE(101);
       END_STATE();
     case 249:
-      if (lookahead == 'P') ADVANCE(189);
+      if (lookahead == 'P') ADVANCE(284);
       END_STATE();
     case 250:
-      if (lookahead == 'P') ADVANCE(102);
+      if (lookahead == 'P') ADVANCE(103);
       END_STATE();
     case 251:
-      if (lookahead == 'P') ADVANCE(286);
-      END_STATE();
-    case 252:
       if (lookahead == 'P') ADVANCE(104);
       END_STATE();
+    case 252:
+      if (lookahead == 'P') ADVANCE(266);
+      END_STATE();
     case 253:
-      if (lookahead == 'P') ADVANCE(105);
+      if (lookahead == 'P') ADVANCE(89);
       END_STATE();
     case 254:
-      if (lookahead == 'P') ADVANCE(268);
+      if (lookahead == 'P') ADVANCE(322);
       END_STATE();
     case 255:
-      if (lookahead == 'P') ADVANCE(90);
+      if (lookahead == 'Q') ADVANCE(332);
       END_STATE();
     case 256:
-      if (lookahead == 'P') ADVANCE(324);
-      END_STATE();
-    case 257:
-      if (lookahead == 'Q') ADVANCE(334);
-      END_STATE();
-    case 258:
       if (lookahead == 'R') ADVANCE(592);
       END_STATE();
-    case 259:
+    case 257:
       if (lookahead == 'R') ADVANCE(557);
       END_STATE();
+    case 258:
+      if (lookahead == 'R') ADVANCE(224);
+      END_STATE();
+    case 259:
+      if (lookahead == 'R') ADVANCE(220);
+      END_STATE();
     case 260:
-      if (lookahead == 'R') ADVANCE(226);
-      END_STATE();
-    case 261:
-      if (lookahead == 'R') ADVANCE(222);
-      END_STATE();
-    case 262:
       if (lookahead == 'R') ADVANCE(49);
       END_STATE();
-    case 263:
-      if (lookahead == 'R') ADVANCE(157);
-      END_STATE();
-    case 264:
-      if (lookahead == 'R') ADVANCE(254);
-      END_STATE();
-    case 265:
+    case 261:
       if (lookahead == 'R') ADVANCE(155);
       END_STATE();
+    case 262:
+      if (lookahead == 'R') ADVANCE(252);
+      END_STATE();
+    case 263:
+      if (lookahead == 'R') ADVANCE(153);
+      END_STATE();
+    case 264:
+      if (lookahead == 'R') ADVANCE(347);
+      END_STATE();
+    case 265:
+      if (lookahead == 'R') ADVANCE(236);
+      END_STATE();
     case 266:
-      if (lookahead == 'R') ADVANCE(349);
+      if (lookahead == 'R') ADVANCE(158);
       END_STATE();
     case 267:
-      if (lookahead == 'R') ADVANCE(238);
+      if (lookahead == 'R') ADVANCE(313);
       END_STATE();
     case 268:
-      if (lookahead == 'R') ADVANCE(160);
+      if (lookahead == 'R') ADVANCE(157);
       END_STATE();
     case 269:
-      if (lookahead == 'R') ADVANCE(315);
+      if (lookahead == 'R') ADVANCE(314);
       END_STATE();
     case 270:
-      if (lookahead == 'R') ADVANCE(159);
+      if (lookahead == 'R') ADVANCE(130);
       END_STATE();
     case 271:
-      if (lookahead == 'R') ADVANCE(316);
+      if (lookahead == 'R') ADVANCE(237);
       END_STATE();
     case 272:
-      if (lookahead == 'R') ADVANCE(131);
+      if (lookahead == 'R') ADVANCE(238);
       END_STATE();
     case 273:
-      if (lookahead == 'R') ADVANCE(239);
-      END_STATE();
-    case 274:
-      if (lookahead == 'R') ADVANCE(240);
-      END_STATE();
-    case 275:
       if (lookahead == 'S') ADVANCE(595);
       END_STATE();
-    case 276:
+    case 274:
       if (lookahead == 'S') ADVANCE(564);
       END_STATE();
-    case 277:
+    case 275:
       if (lookahead == 'S') ADVANCE(566);
       END_STATE();
-    case 278:
+    case 276:
       if (lookahead == 'S') ADVANCE(581);
       END_STATE();
-    case 279:
+    case 277:
       if (lookahead == 'S') ADVANCE(526);
       END_STATE();
-    case 280:
+    case 278:
       if (lookahead == 'S') ADVANCE(532);
       END_STATE();
-    case 281:
+    case 279:
       if (lookahead == 'S') ADVANCE(570);
       END_STATE();
-    case 282:
+    case 280:
       if (lookahead == 'S') ADVANCE(562);
       END_STATE();
-    case 283:
+    case 281:
       if (lookahead == 'S') ADVANCE(565);
       END_STATE();
-    case 284:
+    case 282:
       if (lookahead == 'S') ADVANCE(547);
       END_STATE();
-    case 285:
+    case 283:
       if (lookahead == 'S') ADVANCE(468);
       END_STATE();
-    case 286:
+    case 284:
       if (lookahead == 'S') ADVANCE(539);
       END_STATE();
+    case 285:
+      if (lookahead == 'S') ADVANCE(76);
+      END_STATE();
+    case 286:
+      if (lookahead == 'S') ADVANCE(244);
+      END_STATE();
     case 287:
-      if (lookahead == 'S') ADVANCE(77);
+      if (lookahead == 'S') ADVANCE(302);
       END_STATE();
     case 288:
-      if (lookahead == 'S') ADVANCE(246);
+      if (lookahead == 'S') ADVANCE(275);
       END_STATE();
     case 289:
-      if (lookahead == 'S') ADVANCE(304);
+      if (lookahead == 'S') ADVANCE(163);
       END_STATE();
     case 290:
-      if (lookahead == 'S') ADVANCE(277);
+      if (lookahead == 'S') ADVANCE(320);
       END_STATE();
     case 291:
-      if (lookahead == 'S') ADVANCE(165);
+      if (lookahead == 'S') ADVANCE(281);
       END_STATE();
     case 292:
-      if (lookahead == 'S') ADVANCE(322);
+      if (lookahead == 'S') ADVANCE(282);
       END_STATE();
     case 293:
-      if (lookahead == 'S') ADVANCE(283);
+      if (lookahead == 'S') ADVANCE(102);
       END_STATE();
     case 294:
-      if (lookahead == 'S') ADVANCE(284);
-      END_STATE();
-    case 295:
-      if (lookahead == 'S') ADVANCE(103);
-      END_STATE();
-    case 296:
       if (lookahead == 'T') ADVANCE(2);
       END_STATE();
-    case 297:
+    case 295:
       if (lookahead == 'T') ADVANCE(545);
       END_STATE();
-    case 298:
+    case 296:
       if (lookahead == 'T') ADVANCE(580);
       END_STATE();
-    case 299:
+    case 297:
       if (lookahead == 'T') ADVANCE(1);
       END_STATE();
-    case 300:
-      if (lookahead == 'T') ADVANCE(348);
-      END_STATE();
-    case 301:
-      if (lookahead == 'T') ADVANCE(52);
-      if (lookahead == 'Y') ADVANCE(213);
-      END_STATE();
-    case 302:
-      if (lookahead == 'T') ADVANCE(275);
-      END_STATE();
-    case 303:
-      if (lookahead == 'T') ADVANCE(149);
-      END_STATE();
-    case 304:
-      if (lookahead == 'T') ADVANCE(36);
-      END_STATE();
-    case 305:
-      if (lookahead == 'T') ADVANCE(345);
-      END_STATE();
-    case 306:
-      if (lookahead == 'T') ADVANCE(332);
-      END_STATE();
-    case 307:
+    case 298:
       if (lookahead == 'T') ADVANCE(346);
       END_STATE();
+    case 299:
+      if (lookahead == 'T') ADVANCE(52);
+      if (lookahead == 'Y') ADVANCE(211);
+      END_STATE();
+    case 300:
+      if (lookahead == 'T') ADVANCE(273);
+      END_STATE();
+    case 301:
+      if (lookahead == 'T') ADVANCE(147);
+      END_STATE();
+    case 302:
+      if (lookahead == 'T') ADVANCE(36);
+      END_STATE();
+    case 303:
+      if (lookahead == 'T') ADVANCE(343);
+      END_STATE();
+    case 304:
+      if (lookahead == 'T') ADVANCE(330);
+      END_STATE();
+    case 305:
+      if (lookahead == 'T') ADVANCE(344);
+      END_STATE();
+    case 306:
+      if (lookahead == 'T') ADVANCE(335);
+      END_STATE();
+    case 307:
+      if (lookahead == 'T') ADVANCE(227);
+      END_STATE();
     case 308:
-      if (lookahead == 'T') ADVANCE(337);
-      END_STATE();
-    case 309:
-      if (lookahead == 'T') ADVANCE(229);
-      END_STATE();
-    case 310:
       if (lookahead == 'T') ADVANCE(54);
       END_STATE();
-    case 311:
-      if (lookahead == 'T') ADVANCE(276);
+    case 309:
+      if (lookahead == 'T') ADVANCE(274);
       END_STATE();
-    case 312:
+    case 310:
       if (lookahead == 'T') ADVANCE(37);
       END_STATE();
+    case 311:
+      if (lookahead == 'T') ADVANCE(119);
+      END_STATE();
+    case 312:
+      if (lookahead == 'T') ADVANCE(46);
+      END_STATE();
     case 313:
-      if (lookahead == 'T') ADVANCE(120);
+      if (lookahead == 'T') ADVANCE(277);
       END_STATE();
     case 314:
-      if (lookahead == 'T') ADVANCE(46);
+      if (lookahead == 'T') ADVANCE(278);
       END_STATE();
     case 315:
       if (lookahead == 'T') ADVANCE(279);
       END_STATE();
     case 316:
-      if (lookahead == 'T') ADVANCE(280);
+      if (lookahead == 'T') ADVANCE(160);
       END_STATE();
     case 317:
-      if (lookahead == 'T') ADVANCE(281);
+      if (lookahead == 'T') ADVANCE(113);
       END_STATE();
     case 318:
-      if (lookahead == 'T') ADVANCE(162);
+      if (lookahead == 'T') ADVANCE(166);
       END_STATE();
     case 319:
-      if (lookahead == 'T') ADVANCE(114);
+      if (lookahead == 'T') ADVANCE(161);
       END_STATE();
     case 320:
-      if (lookahead == 'T') ADVANCE(168);
+      if (lookahead == 'T') ADVANCE(268);
       END_STATE();
     case 321:
-      if (lookahead == 'T') ADVANCE(163);
+      if (lookahead == 'T') ADVANCE(169);
       END_STATE();
     case 322:
-      if (lookahead == 'T') ADVANCE(270);
+      if (lookahead == 'T') ADVANCE(170);
       END_STATE();
     case 323:
       if (lookahead == 'T') ADVANCE(171);
@@ -3800,331 +3799,335 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'T') ADVANCE(174);
       END_STATE();
     case 327:
-      if (lookahead == 'T') ADVANCE(175);
-      END_STATE();
-    case 328:
       if (lookahead == 'T') ADVANCE(176);
       END_STATE();
+    case 328:
+      if (lookahead == 'U') ADVANCE(184);
+      END_STATE();
     case 329:
-      if (lookahead == 'T') ADVANCE(178);
+      if (lookahead == 'U') ADVANCE(241);
       END_STATE();
     case 330:
-      if (lookahead == 'U') ADVANCE(186);
+      if (lookahead == 'U') ADVANCE(276);
       END_STATE();
     case 331:
-      if (lookahead == 'U') ADVANCE(243);
+      if (lookahead == 'U') ADVANCE(253);
       END_STATE();
     case 332:
-      if (lookahead == 'U') ADVANCE(278);
+      if (lookahead == 'U') ADVANCE(117);
       END_STATE();
     case 333:
-      if (lookahead == 'U') ADVANCE(255);
+      if (lookahead == 'U') ADVANCE(249);
       END_STATE();
     case 334:
-      if (lookahead == 'U') ADVANCE(118);
+      if (lookahead == 'U') ADVANCE(242);
       END_STATE();
     case 335:
-      if (lookahead == 'U') ADVANCE(251);
-      END_STATE();
-    case 336:
-      if (lookahead == 'U') ADVANCE(244);
-      END_STATE();
-    case 337:
       if (lookahead == 'U') ADVANCE(51);
       END_STATE();
+    case 336:
+      if (lookahead == 'U') ADVANCE(243);
+      END_STATE();
+    case 337:
+      if (lookahead == 'U') ADVANCE(185);
+      END_STATE();
     case 338:
-      if (lookahead == 'U') ADVANCE(245);
+      if (lookahead == 'V') ADVANCE(124);
       END_STATE();
     case 339:
-      if (lookahead == 'U') ADVANCE(187);
-      END_STATE();
-    case 340:
-      if (lookahead == 'V') ADVANCE(125);
-      END_STATE();
-    case 341:
       if (lookahead == 'X') ADVANCE(27);
       END_STATE();
-    case 342:
+    case 340:
       if (lookahead == 'X') ADVANCE(567);
       END_STATE();
-    case 343:
+    case 341:
       if (lookahead == 'X') ADVANCE(588);
       END_STATE();
-    case 344:
-      if (lookahead == 'X') ADVANCE(308);
+    case 342:
+      if (lookahead == 'X') ADVANCE(306);
       END_STATE();
-    case 345:
+    case 343:
       if (lookahead == 'Y') ADVANCE(535);
       END_STATE();
-    case 346:
+    case 344:
       if (lookahead == 'Y') ADVANCE(556);
       END_STATE();
+    case 345:
+      if (lookahead == 'Y') ADVANCE(18);
+      END_STATE();
+    case 346:
+      if (lookahead == 'Y') ADVANCE(248);
+      END_STATE();
     case 347:
-      if (lookahead == 'Y') ADVANCE(22);
+      if (lookahead == 'Y') ADVANCE(24);
       END_STATE();
     case 348:
       if (lookahead == 'Y') ADVANCE(250);
       END_STATE();
     case 349:
-      if (lookahead == 'Y') ADVANCE(24);
+      if (lookahead == 'Y') ADVANCE(251);
       END_STATE();
     case 350:
-      if (lookahead == 'Y') ADVANCE(252);
-      END_STATE();
-    case 351:
-      if (lookahead == 'Y') ADVANCE(253);
-      END_STATE();
-    case 352:
       if (lookahead == 'Z') ADVANCE(59);
       END_STATE();
+    case 351:
+      if (lookahead == 'a') ADVANCE(396);
+      END_STATE();
+    case 352:
+      if (lookahead == 'a') ADVANCE(369);
+      END_STATE();
     case 353:
-      if (lookahead == 'a') ADVANCE(398);
+      if (lookahead == 'a') ADVANCE(391);
       END_STATE();
     case 354:
-      if (lookahead == 'a') ADVANCE(371);
+      if (lookahead == 'a') ADVANCE(423);
       END_STATE();
     case 355:
-      if (lookahead == 'a') ADVANCE(393);
+      if (lookahead == 'a') ADVANCE(426);
       END_STATE();
     case 356:
-      if (lookahead == 'a') ADVANCE(425);
-      END_STATE();
-    case 357:
       if (lookahead == 'a') ADVANCE(428);
       END_STATE();
+    case 357:
+      if (lookahead == 'a') ADVANCE(366);
+      END_STATE();
     case 358:
-      if (lookahead == 'a') ADVANCE(430);
+      if (lookahead == 'b') ADVANCE(415);
+      if (lookahead == 'p') ADVANCE(420);
       END_STATE();
     case 359:
-      if (lookahead == 'a') ADVANCE(368);
+      if (lookahead == 'b') ADVANCE(394);
       END_STATE();
     case 360:
-      if (lookahead == 'b') ADVANCE(417);
-      if (lookahead == 'p') ADVANCE(422);
+      if (lookahead == 'b') ADVANCE(395);
       END_STATE();
     case 361:
-      if (lookahead == 'b') ADVANCE(396);
+      if (lookahead == 'c') ADVANCE(362);
       END_STATE();
     case 362:
-      if (lookahead == 'b') ADVANCE(397);
+      if (lookahead == 'c') ADVANCE(377);
       END_STATE();
     case 363:
-      if (lookahead == 'c') ADVANCE(364);
+      if (lookahead == 'c') ADVANCE(414);
+      if (lookahead == 'o') ADVANCE(397);
+      if (lookahead == 'w') ADVANCE(410);
       END_STATE();
     case 364:
-      if (lookahead == 'c') ADVANCE(379);
+      if (lookahead == 'c') ADVANCE(355);
       END_STATE();
     case 365:
-      if (lookahead == 'c') ADVANCE(416);
-      if (lookahead == 'o') ADVANCE(399);
-      if (lookahead == 'w') ADVANCE(412);
+      if (lookahead == 'c') ADVANCE(383);
       END_STATE();
     case 366:
-      if (lookahead == 'c') ADVANCE(357);
+      if (lookahead == 'c') ADVANCE(365);
       END_STATE();
     case 367:
-      if (lookahead == 'c') ADVANCE(385);
-      END_STATE();
-    case 368:
-      if (lookahead == 'c') ADVANCE(367);
-      END_STATE();
-    case 369:
       if (lookahead == 'd') ADVANCE(583);
       END_STATE();
-    case 370:
-      if (lookahead == 'd') ADVANCE(356);
+    case 368:
+      if (lookahead == 'd') ADVANCE(354);
       END_STATE();
-    case 371:
+    case 369:
       if (lookahead == 'd') ADVANCE(17);
       END_STATE();
-    case 372:
-      if (lookahead == 'e') ADVANCE(409);
+    case 370:
+      if (lookahead == 'e') ADVANCE(407);
       END_STATE();
-    case 373:
+    case 371:
       if (lookahead == 'e') ADVANCE(584);
       END_STATE();
-    case 374:
+    case 372:
       if (lookahead == 'e') ADVANCE(551);
       END_STATE();
-    case 375:
+    case 373:
       if (lookahead == 'e') ADVANCE(552);
       END_STATE();
-    case 376:
+    case 374:
       if (lookahead == 'e') ADVANCE(548);
       END_STATE();
+    case 375:
+      if (lookahead == 'e') ADVANCE(352);
+      END_STATE();
+    case 376:
+      if (lookahead == 'e') ADVANCE(398);
+      END_STATE();
     case 377:
-      if (lookahead == 'e') ADVANCE(354);
+      if (lookahead == 'e') ADVANCE(417);
       END_STATE();
     case 378:
-      if (lookahead == 'e') ADVANCE(400);
+      if (lookahead == 'e') ADVANCE(364);
       END_STATE();
     case 379:
-      if (lookahead == 'e') ADVANCE(419);
+      if (lookahead == 'e') ADVANCE(367);
       END_STATE();
     case 380:
-      if (lookahead == 'e') ADVANCE(366);
+      if (lookahead == 'e') ADVANCE(425);
       END_STATE();
     case 381:
-      if (lookahead == 'e') ADVANCE(369);
+      if (lookahead == 'e') ADVANCE(19);
       END_STATE();
     case 382:
-      if (lookahead == 'e') ADVANCE(427);
+      if (lookahead == 'e') ADVANCE(356);
       END_STATE();
     case 383:
-      if (lookahead == 'e') ADVANCE(18);
+      if (lookahead == 'e') ADVANCE(419);
       END_STATE();
     case 384:
-      if (lookahead == 'e') ADVANCE(358);
+      if (lookahead == 'f') ADVANCE(432);
       END_STATE();
     case 385:
-      if (lookahead == 'e') ADVANCE(421);
+      if (lookahead == 'f') ADVANCE(405);
       END_STATE();
     case 386:
-      if (lookahead == 'f') ADVANCE(434);
+      if (lookahead == 'i') ADVANCE(359);
       END_STATE();
     case 387:
-      if (lookahead == 'f') ADVANCE(407);
+      if (lookahead == 'i') ADVANCE(384);
       END_STATE();
     case 388:
-      if (lookahead == 'i') ADVANCE(361);
+      if (lookahead == 'i') ADVANCE(403);
       END_STATE();
     case 389:
-      if (lookahead == 'i') ADVANCE(386);
+      if (lookahead == 'i') ADVANCE(427);
       END_STATE();
     case 390:
-      if (lookahead == 'i') ADVANCE(405);
+      if (lookahead == 'i') ADVANCE(360);
       END_STATE();
     case 391:
-      if (lookahead == 'i') ADVANCE(429);
-      END_STATE();
-    case 392:
-      if (lookahead == 'i') ADVANCE(362);
-      END_STATE();
-    case 393:
       if (lookahead == 'l') ADVANCE(586);
       END_STATE();
+    case 392:
+      if (lookahead == 'l') ADVANCE(431);
+      END_STATE();
+    case 393:
+      if (lookahead == 'l') ADVANCE(380);
+      END_STATE();
     case 394:
-      if (lookahead == 'l') ADVANCE(433);
+      if (lookahead == 'l') ADVANCE(381);
       END_STATE();
     case 395:
-      if (lookahead == 'l') ADVANCE(382);
+      if (lookahead == 'l') ADVANCE(374);
       END_STATE();
     case 396:
-      if (lookahead == 'l') ADVANCE(383);
+      if (lookahead == 'n') ADVANCE(368);
       END_STATE();
     case 397:
-      if (lookahead == 'l') ADVANCE(376);
+      if (lookahead == 'n') ADVANCE(392);
       END_STATE();
     case 398:
-      if (lookahead == 'n') ADVANCE(370);
+      if (lookahead == 'n') ADVANCE(421);
       END_STATE();
     case 399:
-      if (lookahead == 'n') ADVANCE(394);
+      if (lookahead == 'n') ADVANCE(353);
       END_STATE();
     case 400:
-      if (lookahead == 'n') ADVANCE(423);
+      if (lookahead == 'n') ADVANCE(406);
       END_STATE();
     case 401:
-      if (lookahead == 'n') ADVANCE(355);
+      if (lookahead == 'o') ADVANCE(422);
       END_STATE();
     case 402:
-      if (lookahead == 'n') ADVANCE(408);
+      if (lookahead == 'o') ADVANCE(393);
       END_STATE();
     case 403:
-      if (lookahead == 'o') ADVANCE(424);
+      if (lookahead == 'o') ADVANCE(399);
       END_STATE();
     case 404:
-      if (lookahead == 'o') ADVANCE(395);
+      if (lookahead == 'o') ADVANCE(408);
       END_STATE();
     case 405:
-      if (lookahead == 'o') ADVANCE(401);
+      if (lookahead == 'o') ADVANCE(413);
       END_STATE();
     case 406:
-      if (lookahead == 'o') ADVANCE(410);
+      if (lookahead == 'o') ADVANCE(424);
       END_STATE();
     case 407:
-      if (lookahead == 'o') ADVANCE(415);
+      if (lookahead == 'p') ADVANCE(412);
       END_STATE();
     case 408:
-      if (lookahead == 'o') ADVANCE(426);
+      if (lookahead == 'r') ADVANCE(430);
       END_STATE();
     case 409:
-      if (lookahead == 'p') ADVANCE(414);
+      if (lookahead == 'r') ADVANCE(411);
       END_STATE();
     case 410:
-      if (lookahead == 'r') ADVANCE(432);
+      if (lookahead == 'r') ADVANCE(389);
       END_STATE();
     case 411:
-      if (lookahead == 'r') ADVANCE(413);
+      if (lookahead == 'r') ADVANCE(376);
       END_STATE();
     case 412:
-      if (lookahead == 'r') ADVANCE(391);
-      END_STATE();
-    case 413:
       if (lookahead == 'r') ADVANCE(378);
       END_STATE();
-    case 414:
-      if (lookahead == 'r') ADVANCE(380);
-      END_STATE();
-    case 415:
+    case 413:
       if (lookahead == 'r') ADVANCE(25);
       END_STATE();
+    case 414:
+      if (lookahead == 'r') ADVANCE(382);
+      END_STATE();
+    case 415:
+      if (lookahead == 's') ADVANCE(402);
+      END_STATE();
     case 416:
-      if (lookahead == 'r') ADVANCE(384);
+      if (lookahead == 's') ADVANCE(386);
       END_STATE();
     case 417:
-      if (lookahead == 's') ADVANCE(404);
+      if (lookahead == 's') ADVANCE(416);
       END_STATE();
     case 418:
-      if (lookahead == 's') ADVANCE(388);
+      if (lookahead == 's') ADVANCE(390);
       END_STATE();
     case 419:
       if (lookahead == 's') ADVANCE(418);
       END_STATE();
     case 420:
-      if (lookahead == 's') ADVANCE(392);
+      if (lookahead == 't') ADVANCE(388);
       END_STATE();
     case 421:
-      if (lookahead == 's') ADVANCE(420);
-      END_STATE();
-    case 422:
-      if (lookahead == 't') ADVANCE(390);
-      END_STATE();
-    case 423:
       if (lookahead == 't') ADVANCE(582);
       END_STATE();
-    case 424:
+    case 422:
       if (lookahead == 't') ADVANCE(23);
       END_STATE();
+    case 423:
+      if (lookahead == 't') ADVANCE(404);
+      END_STATE();
+    case 424:
+      if (lookahead == 't') ADVANCE(387);
+      END_STATE();
     case 425:
-      if (lookahead == 't') ADVANCE(406);
+      if (lookahead == 't') ADVANCE(371);
       END_STATE();
     case 426:
-      if (lookahead == 't') ADVANCE(389);
+      if (lookahead == 't') ADVANCE(379);
       END_STATE();
     case 427:
-      if (lookahead == 't') ADVANCE(373);
+      if (lookahead == 't') ADVANCE(372);
       END_STATE();
     case 428:
-      if (lookahead == 't') ADVANCE(381);
+      if (lookahead == 't') ADVANCE(373);
       END_STATE();
     case 429:
-      if (lookahead == 't') ADVANCE(374);
+      if (lookahead == 'u') ADVANCE(409);
       END_STATE();
     case 430:
-      if (lookahead == 't') ADVANCE(375);
-      END_STATE();
-    case 431:
-      if (lookahead == 'u') ADVANCE(411);
-      END_STATE();
-    case 432:
       if (lookahead == 'y') ADVANCE(585);
       END_STATE();
-    case 433:
+    case 431:
       if (lookahead == 'y') ADVANCE(550);
       END_STATE();
-    case 434:
+    case 432:
       if (lookahead == 'y') ADVANCE(549);
+      END_STATE();
+    case 433:
+      if (lookahead == 'B' ||
+          lookahead == 'b') ADVANCE(525);
+      if (lookahead == 'H' ||
+          lookahead == 'h') ADVANCE(524);
+      END_STATE();
+    case 434:
+      if (lookahead == 'H' ||
+          lookahead == 'h') ADVANCE(524);
       END_STATE();
     case 435:
       if (('0' <= lookahead && lookahead <= '9') ||
@@ -4364,7 +4367,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 467:
       ACCEPT_TOKEN(sym_module_identifier);
-      if (lookahead == '-') ADVANCE(146);
+      if (lookahead == '-') ADVANCE(145);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(466);
@@ -4391,7 +4394,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 473:
       ACCEPT_TOKEN(aux_sym_symbol_token1);
-      if (lookahead == ' ') ADVANCE(154);
+      if (lookahead == ' ') ADVANCE(152);
       if (lookahead == '-' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
@@ -4400,7 +4403,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 474:
       ACCEPT_TOKEN(aux_sym_symbol_token1);
-      if (lookahead == ' ') ADVANCE(292);
+      if (lookahead == ' ') ADVANCE(290);
       if (lookahead == '-' ||
           ('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
