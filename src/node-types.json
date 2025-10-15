@@ -1064,11 +1064,19 @@
         ]
       },
       "type": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "basetype",
+            "named": true
+          },
+          {
+            "type": "enum_constraint",
+            "named": true
+          },
+          {
+            "type": "subtype_constraint",
             "named": true
           }
         ]

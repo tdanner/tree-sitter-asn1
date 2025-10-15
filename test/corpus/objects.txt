@@ -584,3 +584,43 @@ END
             (identifier)
             (number)))))))
 
+========================================
+column list with constrained types
+========================================
+
+CPQWCRM-MIB DEFINITIONS ::= BEGIN
+
+CpqWcrmInternalSensorEntry ::= SEQUENCE {
+    internalSensorIndex
+        INTEGER,
+    internalSensorText
+        DisplayString (SIZE (0..20)),                
+    internalSensorStatus
+        INTEGER
+}
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (type_assignment
+          (symbol)
+          (type
+            (sequence_type
+              (sequence_field
+                (identifier)
+                (basetype))
+              (sequence_field
+                (identifier)
+                (basetype
+                  (identifier))
+                (subtype_constraint))
+              (sequence_field
+                (identifier)
+                (basetype)))))))))
+

@@ -377,7 +377,16 @@ export default grammar({
       ),
 
     sequence_field: ($) =>
-      seq(field("name", $.identifier), field("type", $.basetype)),
+      seq(
+        field("name", $.identifier),
+        field(
+          "type",
+          seq(
+            $.basetype,
+            optional(choice($.subtype_constraint, $.enum_constraint)),
+          ),
+        ),
+      ),
 
     basetype: ($) =>
       choice(
