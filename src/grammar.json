@@ -250,6 +250,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "object_type_assignment"
+        },
+        {
+          "type": "SYMBOL",
           "name": "textual_convention_definition"
         },
         {
@@ -318,6 +322,155 @@
         {
           "type": "SYMBOL",
           "name": "object_identifier_value"
+        }
+      ]
+    },
+    "object_type_assignment": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "OBJECT-TYPE"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "object_type_clauses"
+        },
+        {
+          "type": "STRING",
+          "value": "::="
+        },
+        {
+          "type": "SYMBOL",
+          "name": "object_identifier_value"
+        }
+      ]
+    },
+    "object_type_clauses": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "syntax",
+          "content": {
+            "type": "SYMBOL",
+            "name": "syntax_clause"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "units",
+              "content": {
+                "type": "SYMBOL",
+                "name": "units_clause"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "max_access",
+              "content": {
+                "type": "SYMBOL",
+                "name": "max_access_clause"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "status",
+          "content": {
+            "type": "SYMBOL",
+            "name": "status_clause"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "description",
+          "content": {
+            "type": "SYMBOL",
+            "name": "description_clause"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "reference",
+              "content": {
+                "type": "SYMBOL",
+                "name": "reference_clause"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "units_clause": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "UNITS"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        }
+      ]
+    },
+    "max_access_clause": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "MAX-ACCESS"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "not-accessible"
+            },
+            {
+              "type": "STRING",
+              "value": "accessible-for-notify"
+            },
+            {
+              "type": "STRING",
+              "value": "read-only"
+            },
+            {
+              "type": "STRING",
+              "value": "read-write"
+            },
+            {
+              "type": "STRING",
+              "value": "read-create"
+            }
+          ]
         }
       ]
     },

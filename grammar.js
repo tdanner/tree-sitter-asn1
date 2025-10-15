@@ -63,6 +63,7 @@ export default grammar({
       choice(
         $.module_identity_assignment,
         $.object_identifier_assignment,
+        $.object_type_assignment,
         $.textual_convention_definition,
         $.type_assignment,
       ),
@@ -84,6 +85,38 @@ export default grammar({
         "OBJECT IDENTIFIER",
         "::=",
         $.object_identifier_value,
+      ),
+
+    object_type_assignment: ($) =>
+      seq(
+        $.identifier,
+        "OBJECT-TYPE",
+        $.object_type_clauses,
+        "::=",
+        $.object_identifier_value,
+      ),
+
+    object_type_clauses: ($) =>
+      seq(
+        field("syntax", $.syntax_clause),
+        optional(field("units", $.units_clause)),
+        optional(field("max_access", $.max_access_clause)),
+        field("status", $.status_clause),
+        field("description", $.description_clause),
+        optional(field("reference", $.reference_clause)),
+      ),
+
+    units_clause: ($) => seq("UNITS", $.string),
+    max_access_clause: ($) =>
+      seq(
+        "MAX-ACCESS",
+        choice(
+          "not-accessible",
+          "accessible-for-notify",
+          "read-only",
+          "read-write",
+          "read-create"
+        )
       ),
 
     _module_identity_clauses: ($) =>

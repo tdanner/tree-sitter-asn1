@@ -16,6 +16,10 @@
           "named": true
         },
         {
+          "type": "object_type_assignment",
+          "named": true
+        },
+        {
           "type": "textual_convention_definition",
           "named": true
         },
@@ -150,6 +154,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "max_access_clause",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "module_body",
@@ -355,6 +364,95 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "object_type_assignment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "object_identifier_value",
+          "named": true
+        },
+        {
+          "type": "object_type_clauses",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "object_type_clauses",
+    "named": true,
+    "fields": {
+      "description": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "description_clause",
+            "named": true
+          }
+        ]
+      },
+      "max_access": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "max_access_clause",
+            "named": true
+          }
+        ]
+      },
+      "reference": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "reference_clause",
+            "named": true
+          }
+        ]
+      },
+      "status": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "status_clause",
+            "named": true
+          }
+        ]
+      },
+      "syntax": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "syntax_clause",
+            "named": true
+          }
+        ]
+      },
+      "units": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "units_clause",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -587,6 +685,21 @@
     }
   },
   {
+    "type": "units_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "(",
     "named": false
   },
@@ -659,11 +772,19 @@
     "named": false
   },
   {
+    "type": "MAX-ACCESS",
+    "named": false
+  },
+  {
     "type": "MODULE-IDENTITY",
     "named": false
   },
   {
     "type": "OBJECT IDENTIFIER",
+    "named": false
+  },
+  {
+    "type": "OBJECT-TYPE",
     "named": false
   },
   {
@@ -695,6 +816,14 @@
     "named": false
   },
   {
+    "type": "UNITS",
+    "named": false
+  },
+  {
+    "type": "accessible-for-notify",
+    "named": false
+  },
+  {
     "type": "comment",
     "named": true,
     "extra": true
@@ -712,11 +841,27 @@
     "named": true
   },
   {
+    "type": "not-accessible",
+    "named": false
+  },
+  {
     "type": "number",
     "named": true
   },
   {
     "type": "obsolete",
+    "named": false
+  },
+  {
+    "type": "read-create",
+    "named": false
+  },
+  {
+    "type": "read-only",
+    "named": false
+  },
+  {
+    "type": "read-write",
     "named": false
   },
   {
