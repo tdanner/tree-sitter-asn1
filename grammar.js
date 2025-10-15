@@ -138,6 +138,7 @@ export default grammar({
         "OBJECT",
         $.identifier,
         optional($.syntax_clause),
+        optional($.write_syntax_clause),
         optional($.min_access_clause),
         $.description_clause,
       ),
@@ -356,6 +357,8 @@ export default grammar({
     reference_clause: ($) => seq("REFERENCE", $.string),
 
     syntax_clause: ($) => seq("SYNTAX", $.type),
+
+    write_syntax_clause: ($) => seq("WRITE-SYNTAX", $.type),
 
     type: ($) =>
       choice(

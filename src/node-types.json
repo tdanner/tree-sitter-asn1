@@ -153,6 +153,10 @@
         {
           "type": "syntax_clause",
           "named": true
+        },
+        {
+          "type": "write_syntax_clause",
+          "named": true
         }
       ]
     }
@@ -1371,6 +1375,21 @@
     }
   },
   {
+    "type": "write_syntax_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "(",
     "named": false
   },
@@ -1576,6 +1595,10 @@
   },
   {
     "type": "VARIABLES",
+    "named": false
+  },
+  {
+    "type": "WRITE-SYNTAX",
     "named": false
   },
   {

@@ -166,3 +166,80 @@ END
           (object_identifier_value
             (identifier)
             (number)))))))
+
+============================================
+object compliance with WRITE-SYNTAX refinement
+============================================
+
+BFD-STD-MIB DEFINITIONS ::= BEGIN
+
+bfdCompliances MODULE-COMPLIANCE
+    STATUS current
+    DESCRIPTION
+        "The compliance statement for entities which implement the
+         BFD MIB."
+    MODULE
+        MANDATORY-GROUPS {
+            bfdSessionGroup
+        }
+
+    OBJECT       bfdSessRowStatus
+    SYNTAX       RowStatus { active(1), notInService(2) }
+    WRITE-SYNTAX RowStatus { active(1), notInService(2),
+                             createAndGo(4), destroy(6) }
+    DESCRIPTION  "Support for createAndWait and notReady is not
+                  required."
+    ::= { bfdCompliances 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (module_compliance_assignment
+          (identifier)
+          (status_clause)
+          (description_clause
+            (string))
+          (compliance_module
+            (mandatory_groups_clause
+              (identifier))
+            (compliance_object
+              (identifier)
+              (syntax_clause
+                (type
+                  (basetype
+                    (identifier))
+                  (enum_constraint
+                    (named_number
+                      (identifier)
+                      (number))
+                    (named_number
+                      (identifier)
+                      (number)))))
+              (write_syntax_clause
+                (type
+                  (basetype
+                    (identifier))
+                  (enum_constraint
+                    (named_number
+                      (identifier)
+                      (number))
+                    (named_number
+                      (identifier)
+                      (number))
+                    (named_number
+                      (identifier)
+                      (number))
+                    (named_number
+                      (identifier)
+                      (number)))))
+              (description_clause
+                (string))))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
