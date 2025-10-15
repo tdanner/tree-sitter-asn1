@@ -4219,8 +4219,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(486);
       END_STATE();
     case 456:
-      if (lookahead != 0 &&
-          lookahead != '\n') ADVANCE(4);
+      if (lookahead != 0) ADVANCE(4);
       END_STATE();
     case 457:
       ACCEPT_TOKEN(ts_builtin_sym_end);

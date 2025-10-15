@@ -127,7 +127,7 @@
     },
     "string": {
       "type": "PATTERN",
-      "value": "\"([^\"\\\\]|\\\\.)*\""
+      "value": "\"([^\"\\\\]|\\\\(.|\\n))*\""
     },
     "hex_string": {
       "type": "PATTERN",

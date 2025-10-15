@@ -670,3 +670,42 @@ END
                 (identifier)
                 (basetype)))))))))
 
+=========================================
+object with line continuation in string
+=========================================
+
+FORTINET-FORTIAP-MIB DEFINITIONS ::= BEGIN
+
+fapVapEntry OBJECT-TYPE
+    SYNTAX      Integer32
+    MAX-ACCESS  not-accessible
+    STATUS      current
+    DESCRIPTION
+        "An entry containing information applicable \
+         to a particular virtual domain"
+    ::= { fapVapTable 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
