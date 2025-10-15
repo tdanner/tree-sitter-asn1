@@ -144,7 +144,7 @@ export default grammar({
         $.identifier,
       ),
 
-    subtype_constraint: ($) => /\([^\)]*\)/,
+    subtype_constraint: ($) => /\([^()]*(\([^()]*\)[^()]*)*\)/,
 
     enum_constraint: ($) =>
       seq(
