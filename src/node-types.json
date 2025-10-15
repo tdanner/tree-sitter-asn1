@@ -501,6 +501,21 @@
     }
   },
   {
+    "type": "sequence_of_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "source_file",
     "named": true,
     "root": true,
@@ -659,6 +674,10 @@
           "named": true
         },
         {
+          "type": "sequence_of_type",
+          "named": true
+        },
+        {
           "type": "subtype_constraint",
           "named": true
         }
@@ -792,6 +811,10 @@
     "named": false
   },
   {
+    "type": "OF",
+    "named": false
+  },
+  {
     "type": "ORGANIZATION",
     "named": false
   },
@@ -801,6 +824,10 @@
   },
   {
     "type": "REVISION",
+    "named": false
+  },
+  {
+    "type": "SEQUENCE",
     "named": false
   },
   {

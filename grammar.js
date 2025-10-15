@@ -175,7 +175,13 @@ export default grammar({
 
     syntax_clause: ($) => seq("SYNTAX", $.type),
 
-    type: ($) => seq($.basetype, optional(choice($.subtype_constraint, $.enum_constraint))),
+    type: ($) =>
+      choice(
+        seq($.basetype, optional(choice($.subtype_constraint, $.enum_constraint))),
+        $.sequence_of_type,
+      ),
+
+    sequence_of_type: ($) => seq("SEQUENCE", "OF", $.identifier),
 
     basetype: ($) =>
       choice(

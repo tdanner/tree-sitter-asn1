@@ -1,0 +1,124 @@
+=================
+object identifier
+=================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   ciscoIPsecMIBObjects     OBJECT IDENTIFIER
+               ::= { ciscoIPsecMIB 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_identifier_assignment
+          (identifier)
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
+===========
+object type
+===========
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   cipsIsakmpEnabled  OBJECT-TYPE
+        SYNTAX      TruthValue
+        MAX-ACCESS  read-only
+        STATUS      current
+        DESCRIPTION
+          "The value of this object is TRUE if ISAKMP
+	has been enabled on the managed entity. Otherise
+	the value of this object is FALSE."
+
+        ::= { cipsIsakmpGroup 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
+=================
+object table type
+=================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   cipsIsakmpPolicyTable OBJECT-TYPE
+      SYNTAX SEQUENCE OF CipsIsakmpPolicyEntry
+      MAX-ACCESS not-accessible
+      STATUS current
+      DESCRIPTION
+       "The table containing the list of all
+       ISAKMP policy entries configured by the operator."
+        ::= { cipsIsakmpGroup 5 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (sequence_of_type
+                  (identifier))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
+=================
+object entry type
+=================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   cipsIsakmpPolicyEntry OBJECT-TYPE
+      SYNTAX CipsIsakmpPolicyEntry
+      MAX-ACCESS not-accessible
+      STATUS current
+      DESCRIPTION
+         "Each entry contains the attributes
+	 associated with a single ISAKMP
+	 Policy entry."
+      INDEX { cipsIsakmpPolPriority }
+      ::= { cipsIsakmpPolicyTable 1 }
+
+END
+
+---
