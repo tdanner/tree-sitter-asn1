@@ -189,6 +189,7 @@ END
             (identifier)
             (number)))))))
 
+
 ===========
 column list
 ===========
@@ -324,6 +325,49 @@ END
           (object_identifier_value
             (identifier)
             (number)))))))
+
+================================
+object with OID DEFVAL
+================================
+
+MIOX25-MIB DEFINITIONS ::= BEGIN
+
+   mioxPeerX25CallParamId OBJECT-TYPE
+      SYNTAX InstancePointer
+      MAX-ACCESS read-write
+      STATUS current
+      DESCRIPTION
+         "An index value into the x25CallParmTable."
+      DEFVAL { {0 0} }
+      ::= { mioxPeerEntry 6 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string))
+            (defval_clause
+              (number)
+              (number)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
 
 =========================
 object with BITS type and set defval

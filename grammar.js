@@ -352,7 +352,8 @@ export default grammar({
         $.string,
         $.hex_string,
         $.binary_string,
-        seq("{", repeat(seq($.identifier, optional(","))), "}")
+        seq("{", repeat(seq($.identifier, optional(","))), "}"),
+        seq("{", $.number, repeat($.number), "}")
       ),
 
     _module_identity_clauses: ($) =>
