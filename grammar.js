@@ -62,6 +62,8 @@ export default grammar({
     assignment: ($) =>
       choice(
         $.module_identity_assignment,
+        $.module_compliance_assignment,
+        $.object_group_assignment,
         $.object_identifier_assignment,
         $.object_type_assignment,
         $.notification_type_assignment,
@@ -76,6 +78,68 @@ export default grammar({
         $.identifier,
         "MODULE-IDENTITY",
         $._module_identity_clauses,
+        "::=",
+        $.object_identifier_value,
+      ),
+
+    module_compliance_assignment: ($) =>
+      seq(
+        $.identifier,
+        "MODULE-COMPLIANCE",
+        field("status", $.status_clause),
+        field("description", $.description_clause),
+        optional(field("reference", $.reference_clause)),
+        repeat($.compliance_module),
+        repeat($.compliance_object),
+        "::=",
+        $.object_identifier_value,
+      ),
+
+    compliance_module: ($) =>
+      seq(
+        "MODULE",
+        optional($.module_identifier),
+        optional($.mandatory_groups_clause),
+      ),
+
+    mandatory_groups_clause: ($) =>
+      seq(
+        "MANDATORY-GROUPS",
+        "{",
+        $.identifier,
+        repeat(seq(",", $.identifier)),
+        optional(","),
+        "}"
+      ),
+
+    compliance_object: ($) =>
+      seq(
+        "OBJECT",
+        $.identifier,
+        optional($.min_access_clause),
+        $.description_clause,
+      ),
+
+    min_access_clause: ($) =>
+      seq(
+        "MIN-ACCESS",
+        choice(
+          "not-accessible",
+          "accessible-for-notify",
+          "read-only",
+          "read-write",
+          "read-create"
+        )
+      ),
+
+    object_group_assignment: ($) =>
+      seq(
+        $.identifier,
+        "OBJECT-GROUP",
+        $.objects_clause,
+        field("status", $.status_clause),
+        field("description", $.description_clause),
+        optional(field("reference", $.reference_clause)),
         "::=",
         $.object_identifier_value,
       ),

@@ -1,0 +1,121 @@
+=================
+module compliance
+=================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+cipsMIBCompliance MODULE-COMPLIANCE
+        STATUS  current
+        DESCRIPTION
+           "The compliance statement for entities which
+            implement the Cisco IPsec MIB"
+        MODULE  -- this module
+                MANDATORY-GROUPS {
+                 cipsMIBConfIsakmpGroup,
+                 cipsMIBConfIPSecGlobalsGroup,
+                 cipsMIBConfCapacityGroup,
+                 cipsMIBStaticCryptomapGroup,
+                 cipsMIBMandatoryNotifCntlGroup
+		}
+
+        OBJECT   cipsCntlIsakmpPolicyAdded
+        MIN-ACCESS read-only
+        DESCRIPTION
+          "Write access is not required."
+
+        OBJECT   cipsCntlTooManySAs
+        MIN-ACCESS read-only
+        DESCRIPTION
+          "Write access is not required."
+
+        ::= { cipsMIBConformances 1 }
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (module_compliance_assignment
+          (identifier)
+          (status_clause)
+          (description_clause
+            (string))
+          (compliance_module
+            (comment)
+            (mandatory_groups_clause
+              (identifier)
+              (identifier)
+              (identifier)
+              (identifier)
+              (identifier)))
+          (compliance_object
+            (identifier)
+            (min_access_clause)
+            (description_clause
+              (string)))
+          (compliance_object
+            (identifier)
+            (min_access_clause)
+            (description_clause
+              (string)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
+============
+object group
+============
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+cipsMIBConfIsakmpGroup OBJECT-GROUP
+        OBJECTS {
+                cipsIsakmpEnabled,
+                cipsIsakmpIdentity,
+                cipsIsakmpKeepaliveInterval,
+                cipsNumIsakmpPolicies
+		-- cipsIsakmpPolPriority,
+                -- cipsIsakmpPolEncr,
+                -- cipsIsakmpPolHash,
+                -- cipsIsakmpPolAuth,
+                -- cipsIsakmpPolGroup,
+                -- cipsIsakmpPolLifetime
+	}
+	STATUS  current
+	DESCRIPTION
+	"A collection of objects providing Global
+         ISAKMP policy monitoring capability to a
+ 	 Cisco IPsec capable VPN router."
+        ::= { cipsMIBGroups 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_group_assignment
+          (identifier)
+          (objects_clause
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier)
+            (comment)
+            (comment)
+            (comment)
+            (comment)
+            (comment)
+            (comment))
+          (status_clause)
+          (description_clause
+            (string))
+          (object_identifier_value
+            (identifier)
+            (number)))))))

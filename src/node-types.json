@@ -8,11 +8,19 @@
       "required": true,
       "types": [
         {
+          "type": "module_compliance_assignment",
+          "named": true
+        },
+        {
           "type": "module_identity_assignment",
           "named": true
         },
         {
           "type": "notification_type_assignment",
+          "named": true
+        },
+        {
+          "type": "object_group_assignment",
           "named": true
         },
         {
@@ -44,6 +52,48 @@
       "types": [
         {
           "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "compliance_module",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "mandatory_groups_clause",
+          "named": true
+        },
+        {
+          "type": "module_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "compliance_object",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "description_clause",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "min_access_clause",
           "named": true
         }
       ]
@@ -198,7 +248,27 @@
     }
   },
   {
+    "type": "mandatory_groups_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "max_access_clause",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "min_access_clause",
     "named": true,
     "fields": {}
   },
@@ -220,6 +290,64 @@
         },
         {
           "type": "imports",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "module_compliance_assignment",
+    "named": true,
+    "fields": {
+      "description": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "description_clause",
+            "named": true
+          }
+        ]
+      },
+      "reference": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "reference_clause",
+            "named": true
+          }
+        ]
+      },
+      "status": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "status_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "compliance_module",
+          "named": true
+        },
+        {
+          "type": "compliance_object",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "object_identifier_value",
           "named": true
         }
       ]
@@ -433,6 +561,60 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "object_group_assignment",
+    "named": true,
+    "fields": {
+      "description": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "description_clause",
+            "named": true
+          }
+        ]
+      },
+      "reference": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "reference_clause",
+            "named": true
+          }
+        ]
+      },
+      "status": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "status_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "object_identifier_value",
+          "named": true
+        },
+        {
+          "type": "objects_clause",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -990,7 +1172,23 @@
     "named": false
   },
   {
+    "type": "MANDATORY-GROUPS",
+    "named": false
+  },
+  {
     "type": "MAX-ACCESS",
+    "named": false
+  },
+  {
+    "type": "MIN-ACCESS",
+    "named": false
+  },
+  {
+    "type": "MODULE",
+    "named": false
+  },
+  {
+    "type": "MODULE-COMPLIANCE",
     "named": false
   },
   {
@@ -1002,7 +1200,15 @@
     "named": false
   },
   {
+    "type": "OBJECT",
+    "named": false
+  },
+  {
     "type": "OBJECT IDENTIFIER",
+    "named": false
+  },
+  {
+    "type": "OBJECT-GROUP",
     "named": false
   },
   {
