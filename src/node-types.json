@@ -61,6 +61,29 @@
     }
   },
   {
+    "type": "defval_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "description_clause",
     "named": true,
     "fields": {},
@@ -408,6 +431,16 @@
     "type": "object_type_clauses",
     "named": true,
     "fields": {
+      "defval": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "defval_clause",
+            "named": true
+          }
+        ]
+      },
       "description": {
         "multiple": false,
         "required": true,
@@ -526,6 +559,32 @@
     }
   },
   {
+    "type": "sequence_field",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "sequence_of_type",
     "named": true,
     "fields": {},
@@ -535,6 +594,21 @@
       "types": [
         {
           "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "sequence_field",
           "named": true
         }
       ]
@@ -703,6 +777,10 @@
           "named": true
         },
         {
+          "type": "sequence_type",
+          "named": true
+        },
+        {
           "type": "subtype_constraint",
           "named": true
         }
@@ -781,6 +859,10 @@
   },
   {
     "type": "DEFINITIONS",
+    "named": false
+  },
+  {
+    "type": "DEFVAL",
     "named": false
   },
   {

@@ -105,6 +105,7 @@ export default grammar({
         field("description", $.description_clause),
         optional(field("reference", $.reference_clause)),
         optional(field("index", $.index_clause)),
+        optional(field("defval", $.defval_clause)),
       ),
 
     units_clause: ($) => seq("UNITS", $.string),
@@ -126,6 +127,14 @@ export default grammar({
         "{",
         $.identifier,
         repeat(seq(",", $.identifier)),
+        "}"
+      ),
+
+    defval_clause: ($) =>
+      seq(
+        "DEFVAL",
+        "{",
+        choice($.identifier, $.number, $.string),
         "}"
       ),
 
@@ -189,9 +198,28 @@ export default grammar({
       choice(
         seq($.basetype, optional(choice($.subtype_constraint, $.enum_constraint))),
         $.sequence_of_type,
+        $.sequence_type,
       ),
 
     sequence_of_type: ($) => seq("SEQUENCE", "OF", $.identifier),
+
+    sequence_type: ($) =>
+      seq(
+        "SEQUENCE",
+        "{",
+        optional(seq(
+          $.sequence_field,
+          repeat(seq(",", $.sequence_field)),
+          optional(",")
+        )),
+        "}"
+      ),
+
+    sequence_field: ($) =>
+      seq(
+        field("name", $.identifier),
+        field("type", $.identifier)
+      ),
 
     basetype: ($) =>
       choice(
