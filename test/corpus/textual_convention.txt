@@ -1,6 +1,6 @@
-==================
-textual convention
-==================
+========================
+textual convention range
+========================
 
 CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
 
@@ -30,3 +30,61 @@ END
                 (basetype
                   (identifier))
                 (subtype_constraint)))))))))
+
+========================
+textual convention enum
+========================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+    CryptomapType ::= TEXTUAL-CONVENTION
+    STATUS     current
+    DESCRIPTION
+         "The type of a cryptomap entry. Cryptomap
+         is a unit of IOS IPSec policy specification."
+    SYNTAX INTEGER {
+                cryptomapTypeNONE(0),
+                cryptomapTypeMANUAL(1),
+                cryptomapTypeISAKMP(2),
+                cryptomapTypeCET(3),
+                cryptomapTypeDYNAMIC(4),
+                cryptomapTypeDYNAMICDISCOVERY(5)
+             }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (textual_convention_definition
+          (identifier)
+          (textual_convention_clauses
+            (status_clause)
+            (description_clause
+              (string))
+            (syntax_clause
+              (type
+                (basetype)
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number)))))))))))

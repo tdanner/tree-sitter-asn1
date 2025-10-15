@@ -83,6 +83,21 @@
     }
   },
   {
+    "type": "enum_constraint",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "named_number",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "exports",
     "named": true,
     "fields": {},
@@ -242,6 +257,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "named_number",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -490,6 +531,10 @@
       "types": [
         {
           "type": "basetype",
+          "named": true
+        },
+        {
+          "type": "enum_constraint",
           "named": true
         },
         {

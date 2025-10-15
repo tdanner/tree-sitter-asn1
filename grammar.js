@@ -133,7 +133,7 @@ export default grammar({
 
     syntax_clause: ($) => seq("SYNTAX", $.type),
 
-    type: ($) => seq($.basetype, optional($.subtype_constraint)),
+    type: ($) => seq($.basetype, optional(choice($.subtype_constraint, $.enum_constraint))),
 
     basetype: ($) =>
       choice(
@@ -141,9 +141,28 @@ export default grammar({
         "OCTET STRING",
         "OBJECT IDENTIFIER",
         "BITS",
-        $.identifier, // For referencing other defined types
+        $.identifier,
       ),
 
     subtype_constraint: ($) => /\([^\)]*\)/,
+
+    enum_constraint: ($) =>
+      seq(
+        "{",
+        optional(seq(
+          $.named_number,
+          repeat(seq(",", $.named_number)),
+          optional(",")
+        )),
+        "}"
+      ),
+
+    named_number: ($) =>
+      seq(
+        field("name", $.identifier),
+        "(",
+        field("value", $.number),
+        ")"
+      ),
   },
 });
