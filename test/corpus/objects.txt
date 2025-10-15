@@ -282,6 +282,56 @@ END
             (identifier)
             (number)))))))
 
+=========================
+object with BITS type and set defval
+=========================
+
+DISMAN-EVENT-MIB DEFINITIONS ::= BEGIN
+
+   mteTriggerTest OBJECT-TYPE
+      SYNTAX BITS { existence(0), boolean(1), threshold(2) }
+      MAX-ACCESS read-create
+      STATUS current
+      DESCRIPTION
+         "The type of trigger test to perform."
+      DEFVAL { { boolean } }
+      ::= { mteTriggerEntry 4 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype)
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number)))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string))
+            (defval_clause
+              (identifier)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
 =============================================
 column list with underscores in field names
 =============================================

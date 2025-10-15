@@ -260,7 +260,17 @@ export default grammar({
       seq(optional("IMPLIED"), $.identifier),
 
     defval_clause: ($) =>
-      seq("DEFVAL", "{", choice($.identifier, $.number, $.string, $.hex_string, $.binary_string), "}"),
+      seq("DEFVAL", "{", $._defval_value, "}"),
+
+    _defval_value: ($) =>
+      choice(
+        $.identifier,
+        $.number,
+        $.string,
+        $.hex_string,
+        $.binary_string,
+        seq("{", repeat(seq($.identifier, optional(","))), "}")
+      ),
 
     _module_identity_clauses: ($) =>
       seq(
