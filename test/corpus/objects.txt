@@ -241,6 +241,47 @@ END
             (identifier)
             (number)))))))
 
+============================
+object with hex string defval
+============================
+
+DISMAN-EVENT-MIB DEFINITIONS ::= BEGIN
+
+   mteTriggerComment OBJECT-TYPE
+      SYNTAX SnmpAdminString
+      MAX-ACCESS read-create
+      STATUS current
+      DESCRIPTION
+         "A description of the trigger's function and use."
+      DEFVAL { ''H }
+      ::= { mteTriggerEntry 3 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string))
+            (defval_clause
+              (hex_string)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
 =============================================
 column list with underscores in field names
 =============================================

@@ -154,6 +154,14 @@
       "required": true,
       "types": [
         {
+          "type": "binary_string",
+          "named": true
+        },
+        {
+          "type": "hex_string",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -1449,6 +1457,10 @@
     "named": false
   },
   {
+    "type": "binary_string",
+    "named": true
+  },
+  {
     "type": "comment",
     "named": true,
     "extra": true
@@ -1460,6 +1472,10 @@
   {
     "type": "deprecated",
     "named": false
+  },
+  {
+    "type": "hex_string",
+    "named": true
   },
   {
     "type": "module_identifier",

@@ -129,6 +129,14 @@
       "type": "PATTERN",
       "value": "\"([^\"\\\\]|\\\\.)*\""
     },
+    "hex_string": {
+      "type": "PATTERN",
+      "value": "'[0-9A-Fa-f]*'H"
+    },
+    "binary_string": {
+      "type": "PATTERN",
+      "value": "'[01]*'B"
+    },
     "exports": {
       "type": "CHOICE",
       "members": [
@@ -1161,6 +1169,14 @@
             {
               "type": "SYMBOL",
               "name": "string"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "hex_string"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "binary_string"
             }
           ]
         },

@@ -41,6 +41,8 @@ export default grammar({
     identifier: ($) => /[A-Za-z][A-Za-z0-9_-]*/,
     number: ($) => /-?\d+/,
     string: ($) => /"([^"\\]|\\.)*"/,
+    hex_string: ($) => /'[0-9A-Fa-f]*'H/,
+    binary_string: ($) => /'[01]*'B/,
 
     exports: ($) =>
       choice(
@@ -258,7 +260,7 @@ export default grammar({
       seq(optional("IMPLIED"), $.identifier),
 
     defval_clause: ($) =>
-      seq("DEFVAL", "{", choice($.identifier, $.number, $.string), "}"),
+      seq("DEFVAL", "{", choice($.identifier, $.number, $.string, $.hex_string, $.binary_string), "}"),
 
     _module_identity_clauses: ($) =>
       seq(
