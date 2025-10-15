@@ -517,6 +517,52 @@ END
             (number)))))))
 
 ========================================
+object type with write-only access
+========================================
+
+CPQ54NN-MIB DEFINITIONS ::= BEGIN
+
+cpqSaveConfiguration OBJECT-TYPE
+    SYNTAX INTEGER {
+        saveToPrimary(1),
+        saveToSecondary(2)
+    }
+    ACCESS write-only
+    STATUS mandatory
+    DESCRIPTION "Saves configuration"
+    ::= { cpq 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_type_assignment
+          (identifier)
+          (object_type_clauses
+            (syntax_clause
+              (type
+                (basetype)
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number)))))
+            (max_access_clause)
+            (status_clause)
+            (description_clause
+              (string)))
+          (object_identifier_value
+            (identifier)
+            (number)))))))
+
+========================================
 object with lowercase hex and binary strings
 ========================================
 

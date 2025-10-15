@@ -1644,6 +1644,10 @@
     "named": true
   },
   {
+    "type": "write-only",
+    "named": false
+  },
+  {
     "type": "{",
     "named": false
   },

@@ -263,6 +263,7 @@ export default grammar({
           "read-only",
           "read-write",
           "read-create",
+          "write-only",
         ),
       ),
 

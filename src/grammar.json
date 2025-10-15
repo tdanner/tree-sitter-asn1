@@ -1229,6 +1229,10 @@
             {
               "type": "STRING",
               "value": "read-create"
+            },
+            {
+              "type": "STRING",
+              "value": "write-only"
             }
           ]
         }
