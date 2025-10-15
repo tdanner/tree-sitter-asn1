@@ -37,8 +37,8 @@ export default grammar({
     module_body: ($) =>
       seq(optional($.exports), optional($.imports), repeat1($.assignment)),
 
-    symbol: ($) => /[A-Za-z][A-Za-z0-9-]*/,
-    identifier: ($) => /[A-Za-z][A-Za-z0-9-]*/,
+    symbol: ($) => /[A-Za-z][A-Za-z0-9_-]*/,
+    identifier: ($) => /[A-Za-z][A-Za-z0-9_-]*/,
     number: ($) => /\d+/,
     string: ($) => /"([^"\\]|\\.)*"/,
 
@@ -64,6 +64,7 @@ export default grammar({
         $.module_identity_assignment,
         $.module_compliance_assignment,
         $.object_group_assignment,
+        $.notification_group_assignment,
         $.object_identity_assignment,
         $.object_identifier_assignment,
         $.object_type_assignment,
@@ -100,7 +101,10 @@ export default grammar({
       seq(
         "MODULE",
         optional($.module_identifier),
-        optional($.mandatory_groups_clause),
+        repeat(choice(
+          $.mandatory_groups_clause,
+          $.compliance_group
+        )),
       ),
 
     mandatory_groups_clause: ($) =>
@@ -111,6 +115,13 @@ export default grammar({
         repeat(seq(",", $.identifier)),
         optional(","),
         "}",
+      ),
+
+    compliance_group: ($) =>
+      seq(
+        "GROUP",
+        $.identifier,
+        $.description_clause,
       ),
 
     compliance_object: ($) =>
@@ -143,6 +154,27 @@ export default grammar({
         optional(field("reference", $.reference_clause)),
         "::=",
         $.object_identifier_value,
+      ),
+
+    notification_group_assignment: ($) =>
+      seq(
+        $.identifier,
+        "NOTIFICATION-GROUP",
+        $.notifications_clause,
+        field("status", $.status_clause),
+        field("description", $.description_clause),
+        optional(field("reference", $.reference_clause)),
+        "::=",
+        $.object_identifier_value,
+      ),
+
+    notifications_clause: ($) =>
+      seq(
+        "NOTIFICATIONS",
+        "{",
+        $.identifier,
+        repeat(seq(",", $.identifier)),
+        "}",
       ),
 
     object_identity_assignment: ($) =>
@@ -214,7 +246,16 @@ export default grammar({
       ),
 
     index_clause: ($) =>
-      seq("INDEX", "{", $.identifier, repeat(seq(",", $.identifier)), "}"),
+      seq(
+        "INDEX",
+        "{",
+        $.index_value,
+        repeat(seq(",", $.index_value)),
+        "}",
+      ),
+
+    index_value: ($) =>
+      seq(optional("IMPLIED"), $.identifier),
 
     defval_clause: ($) =>
       seq("DEFVAL", "{", choice($.identifier, $.number, $.string), "}"),

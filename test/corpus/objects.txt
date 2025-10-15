@@ -140,7 +140,8 @@ END
             (description_clause
               (string))
             (index_clause
-              (identifier)))
+              (index_value
+                (identifier))))
           (object_identifier_value
             (identifier)
             (number)))))))
@@ -240,6 +241,44 @@ END
             (identifier)
             (number)))))))
 
+=============================================
+column list with underscores in field names
+=============================================
+
+ZSCALER-NSS-MIB DEFINITIONS ::= BEGIN
+
+   NssEntry ::= SEQUENCE {
+      nssIndex Integer32,
+      smsm_cur_smca_conn_est Counter64,
+      smsm_nss_tot_transactions Counter64
+   }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (type_assignment
+          (symbol)
+          (type
+            (sequence_type
+              (sequence_field
+                (identifier)
+                (basetype
+                  (identifier)))
+              (sequence_field
+                (identifier)
+                (basetype
+                  (identifier)))
+              (sequence_field
+                (identifier)
+                (basetype
+                  (identifier))))))))))
+
 ===============
 object identity
 ===============
@@ -269,3 +308,4 @@ END
           (object_identifier_value
             (identifier)
             (number)))))))
+

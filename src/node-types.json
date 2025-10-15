@@ -16,6 +16,10 @@
           "named": true
         },
         {
+          "type": "notification_group_assignment",
+          "named": true
+        },
+        {
           "type": "notification_type_assignment",
           "named": true
         },
@@ -62,6 +66,25 @@
     }
   },
   {
+    "type": "compliance_group",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "description_clause",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "compliance_module",
     "named": true,
     "fields": {},
@@ -69,6 +92,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "compliance_group",
+          "named": true
+        },
         {
           "type": "mandatory_groups_clause",
           "named": true
@@ -227,6 +254,21 @@
     "fields": {},
     "children": {
       "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "index_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "index_value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -499,6 +541,60 @@
     }
   },
   {
+    "type": "notification_group_assignment",
+    "named": true,
+    "fields": {
+      "description": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "description_clause",
+            "named": true
+          }
+        ]
+      },
+      "reference": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "reference_clause",
+            "named": true
+          }
+        ]
+      },
+      "status": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "status_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "notifications_clause",
+          "named": true
+        },
+        {
+          "type": "object_identifier_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "notification_type_assignment",
     "named": true,
     "fields": {},
@@ -565,6 +661,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "notifications_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1210,6 +1321,14 @@
     "named": false
   },
   {
+    "type": "GROUP",
+    "named": false
+  },
+  {
+    "type": "IMPLIED",
+    "named": false
+  },
+  {
     "type": "IMPORTS",
     "named": false
   },
@@ -1250,7 +1369,15 @@
     "named": false
   },
   {
+    "type": "NOTIFICATION-GROUP",
+    "named": false
+  },
+  {
     "type": "NOTIFICATION-TYPE",
+    "named": false
+  },
+  {
+    "type": "NOTIFICATIONS",
     "named": false
   },
   {
