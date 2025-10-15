@@ -12,6 +12,10 @@
           "named": true
         },
         {
+          "type": "object_identifier_assignment",
+          "named": true
+        },
+        {
           "type": "textual_convention_definition",
           "named": true
         },
@@ -309,6 +313,25 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "object_identifier_assignment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "object_identifier_value",
+          "named": true
+        }
+      ]
     }
   },
   {

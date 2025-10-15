@@ -246,6 +246,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "object_identifier_assignment"
+        },
+        {
+          "type": "SYMBOL",
           "name": "textual_convention_definition"
         },
         {
@@ -285,6 +289,27 @@
         {
           "type": "SYMBOL",
           "name": "_module_identity_clauses"
+        },
+        {
+          "type": "STRING",
+          "value": "::="
+        },
+        {
+          "type": "SYMBOL",
+          "name": "object_identifier_value"
+        }
+      ]
+    },
+    "object_identifier_assignment": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "OBJECT IDENTIFIER"
         },
         {
           "type": "STRING",

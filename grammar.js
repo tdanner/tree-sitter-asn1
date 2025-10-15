@@ -62,6 +62,7 @@ export default grammar({
     assignment: ($) =>
       choice(
         $.module_identity_assignment,
+        $.object_identifier_assignment,
         $.textual_convention_definition,
         $.type_assignment,
       ),
@@ -73,6 +74,14 @@ export default grammar({
         $.identifier,
         "MODULE-IDENTITY",
         $._module_identity_clauses,
+        "::=",
+        $.object_identifier_value,
+      ),
+
+    object_identifier_assignment: ($) =>
+      seq(
+        $.identifier,
+        "OBJECT IDENTIFIER",
         "::=",
         $.object_identifier_value,
       ),

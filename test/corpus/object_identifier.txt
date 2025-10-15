@@ -1,0 +1,23 @@
+=================
+object identifier
+=================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   ciscoIPsecMIBObjects     OBJECT IDENTIFIER
+               ::= { ciscoIPsecMIB 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (object_identifier_assignment
+          (identifier)
+          (object_identifier_value
+            (identifier)
+            (number)))))))
