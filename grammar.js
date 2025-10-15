@@ -12,7 +12,10 @@ export default grammar({
 
   extras: ($) => [/\s/, $.comment],
 
-  conflicts: ($) => [[$.symbol, $.identifier]],
+  conflicts: ($) => [
+    [$.symbol, $.identifier],
+    [$.compliance_module]
+  ],
 
   rules: {
     source_file: ($) => $.module_definition,
@@ -94,8 +97,10 @@ export default grammar({
         field("status", $.status_clause),
         field("description", $.description_clause),
         optional(field("reference", $.reference_clause)),
-        repeat($.compliance_module),
-        repeat($.compliance_object),
+        repeat(choice(
+          $.compliance_module,
+          $.compliance_object
+        )),
         "::=",
         $.object_identifier_value,
       ),
@@ -106,7 +111,8 @@ export default grammar({
         optional($.module_identifier),
         repeat(choice(
           $.mandatory_groups_clause,
-          $.compliance_group
+          $.compliance_group,
+          $.compliance_object
         )),
       ),
 

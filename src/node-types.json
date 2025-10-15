@@ -116,6 +116,10 @@
           "named": true
         },
         {
+          "type": "compliance_object",
+          "named": true
+        },
+        {
           "type": "mandatory_groups_clause",
           "named": true
         },

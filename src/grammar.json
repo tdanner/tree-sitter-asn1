@@ -382,15 +382,17 @@
         {
           "type": "REPEAT",
           "content": {
-            "type": "SYMBOL",
-            "name": "compliance_module"
-          }
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "compliance_object"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "compliance_module"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "compliance_object"
+              }
+            ]
           }
         },
         {
@@ -434,6 +436,10 @@
               {
                 "type": "SYMBOL",
                 "name": "compliance_group"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "compliance_object"
               }
             ]
           }
@@ -2062,6 +2068,9 @@
     [
       "symbol",
       "identifier"
+    ],
+    [
+      "compliance_module"
     ]
   ],
   "precedences": [],

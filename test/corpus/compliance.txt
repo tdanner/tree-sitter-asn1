@@ -50,17 +50,17 @@ END
               (identifier)
               (identifier)
               (identifier)
-              (identifier)))
-          (compliance_object
-            (identifier)
-            (min_access_clause)
-            (description_clause
-              (string)))
-          (compliance_object
-            (identifier)
-            (min_access_clause)
-            (description_clause
-              (string)))
+              (identifier))
+            (compliance_object
+              (identifier)
+              (min_access_clause)
+              (description_clause
+                (string)))
+            (compliance_object
+              (identifier)
+              (min_access_clause)
+              (description_clause
+                (string))))
           (object_identifier_value
             (identifier)
             (number)))))))
