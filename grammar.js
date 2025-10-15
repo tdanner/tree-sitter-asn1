@@ -372,7 +372,7 @@ export default grammar({
       seq(
         "{",
         optional(
-          seq($.named_number, repeat(seq(",", $.named_number)), optional(",")),
+          seq($.named_number, repeat(seq(optional(","), $.named_number)), optional(",")),
         ),
         "}",
       ),
