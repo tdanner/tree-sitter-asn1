@@ -12,6 +12,10 @@
           "named": true
         },
         {
+          "type": "notification_type_assignment",
+          "named": true
+        },
+        {
           "type": "object_identifier_assignment",
           "named": true
         },
@@ -363,6 +367,75 @@
     }
   },
   {
+    "type": "notification_type_assignment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "notification_type_clauses",
+          "named": true
+        },
+        {
+          "type": "object_identifier_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "notification_type_clauses",
+    "named": true,
+    "fields": {
+      "description": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "description_clause",
+            "named": true
+          }
+        ]
+      },
+      "objects": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "objects_clause",
+            "named": true
+          }
+        ]
+      },
+      "reference": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "reference_clause",
+            "named": true
+          }
+        ]
+      },
+      "status": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "status_clause",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "object_identifier_assignment",
     "named": true,
     "fields": {},
@@ -511,6 +584,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "objects_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -910,11 +998,19 @@
     "named": false
   },
   {
+    "type": "NOTIFICATION-TYPE",
+    "named": false
+  },
+  {
     "type": "OBJECT IDENTIFIER",
     "named": false
   },
   {
     "type": "OBJECT-TYPE",
+    "named": false
+  },
+  {
+    "type": "OBJECTS",
     "named": false
   },
   {

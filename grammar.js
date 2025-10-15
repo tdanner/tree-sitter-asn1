@@ -64,6 +64,7 @@ export default grammar({
         $.module_identity_assignment,
         $.object_identifier_assignment,
         $.object_type_assignment,
+        $.notification_type_assignment,
         $.textual_convention_definition,
         $.type_assignment,
       ),
@@ -94,6 +95,32 @@ export default grammar({
         $.object_type_clauses,
         "::=",
         $.object_identifier_value,
+      ),
+
+    notification_type_assignment: ($) =>
+      seq(
+        $.identifier,
+        "NOTIFICATION-TYPE",
+        $.notification_type_clauses,
+        "::=",
+        $.object_identifier_value,
+      ),
+
+    notification_type_clauses: ($) =>
+      seq(
+        optional(field("objects", $.objects_clause)),
+        field("status", $.status_clause),
+        field("description", $.description_clause),
+        optional(field("reference", $.reference_clause)),
+      ),
+
+    objects_clause: ($) =>
+      seq(
+        "OBJECTS",
+        "{",
+        $.identifier,
+        repeat(seq(",", $.identifier)),
+        "}"
       ),
 
     object_type_clauses: ($) =>
