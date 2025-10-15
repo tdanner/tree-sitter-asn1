@@ -1,0 +1,149 @@
+/**
+ * @file ASN.1 (MIB) grammar for tree-sitter
+ * @author Tim Danner <tim@danners.us>
+ * @license MIT
+ */
+
+/// <reference types="tree-sitter-cli/dsl" />
+// @ts-check
+
+export default grammar({
+  name: "asn1",
+
+  extras: ($) => [/\s/, $.comment],
+
+  conflicts: ($) => [[$.symbol, $.identifier]],
+
+  rules: {
+    source_file: ($) => $.module_definition,
+
+    comment: ($) =>
+      token(
+        choice(seq("--", /.*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/")),
+      ),
+
+    module_identifier: ($) => /[A-Z][A-Za-z0-9]*(-[A-Za-z0-9]+)*/,
+
+    module_definition: ($) =>
+      seq(
+        $.module_identifier,
+        "DEFINITIONS",
+        "::=",
+        "BEGIN",
+        $.module_body,
+        "END",
+      ),
+
+    module_body: ($) =>
+      seq(optional($.exports), optional($.imports), repeat1($.assignment)),
+
+    symbol: ($) => /[A-Za-z][A-Za-z0-9-]*/,
+    identifier: ($) => /[A-Za-z][A-Za-z0-9-]*/,
+    number: ($) => /\d+/,
+    string: ($) => /"([^"\\]|\\.)*"/,
+
+    exports: ($) =>
+      choice(
+        seq("EXPORTS", $.symbol, repeat(seq(",", $.symbol)), ";"),
+        seq("EXPORTS", "ALL", ";"),
+      ),
+
+    imports: ($) =>
+      seq(
+        "IMPORTS",
+        repeat($.symbols_from_module),
+
+        ";",
+      ),
+
+    symbols_from_module: ($) =>
+      seq($.symbol, repeat(seq(",", $.symbol)), "FROM", $.module_identifier),
+
+    assignment: ($) =>
+      choice(
+        $.module_identity_assignment,
+        $.textual_convention_definition,
+        $.type_assignment,
+      ),
+
+    type_assignment: ($) => seq($.symbol, "::=", $.type),
+
+    module_identity_assignment: ($) =>
+      seq(
+        $.identifier,
+        "MODULE-IDENTITY",
+        $._module_identity_clauses,
+        "::=",
+        $.object_identifier_value,
+      ),
+
+    _module_identity_clauses: ($) =>
+      seq(
+        field("last_updated", $.last_updated_clause),
+        field("organization", $.organization_clause),
+        field("contact_info", $.contact_info_clause),
+        field("description", $.description_clause),
+        optional(field("revisions", $.revision_part)),
+      ),
+
+    last_updated_clause: ($) => seq("LAST-UPDATED", $.string),
+    organization_clause: ($) => seq("ORGANIZATION", $.string),
+    contact_info_clause: ($) => seq("CONTACT-INFO", $.string),
+    description_clause: ($) => seq("DESCRIPTION", $.string),
+
+    revision_part: ($) =>
+      repeat1(
+        seq(
+          "REVISION",
+          $.string, // This is the UTCTime
+          "DESCRIPTION",
+          $.string,
+        ),
+      ),
+
+    object_identifier_value: ($) => seq("{", repeat1($._oid_component), "}"),
+
+    _oid_component: ($) =>
+      choice($.named_oid_component, $.identifier, $.number),
+
+    named_oid_component: ($) =>
+      seq(field("name", $.identifier), "(", field("value", $.number), ")"),
+
+    textual_convention_definition: ($) =>
+      seq(
+        field("name", $.identifier),
+        "::=",
+        "TEXTUAL-CONVENTION",
+        $.textual_convention_clauses,
+      ),
+
+    textual_convention_clauses: ($) =>
+      seq(
+        optional(field("display_hint", $.display_hint_clause)),
+        field("status", $.status_clause),
+        field("description", $.description_clause),
+        optional(field("reference", $.reference_clause)),
+        field("syntax", $.syntax_clause),
+      ),
+
+    display_hint_clause: ($) => seq("DISPLAY-HINT", $.string),
+    status_clause: ($) =>
+      seq("STATUS", choice("current", "deprecated", "obsolete")),
+    reference_clause: ($) => seq("REFERENCE", $.string),
+
+    syntax_clause: ($) => seq("SYNTAX", $.type),
+
+    type: ($) => seq($.basetype, optional($.subtype_constraint)),
+
+    basetype: ($) =>
+      choice(
+        "INTEGER",
+        "OCTET STRING",
+        "OBJECT IDENTIFIER",
+        "BITS",
+        $.identifier, // For referencing other defined types
+      ),
+
+    subtype_constraint: ($) => /\([^\)]*\)/,
+  },
+});

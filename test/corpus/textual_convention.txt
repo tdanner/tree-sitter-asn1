@@ -1,0 +1,32 @@
+==================
+textual convention
+==================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   CIPsecLifetime ::= TEXTUAL-CONVENTION
+      STATUS     current
+      DESCRIPTION
+         "Value in units of seconds"
+      SYNTAX  Gauge32(120..86400)
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (module_body
+      (assignment
+        (textual_convention_definition
+          (identifier)
+          (textual_convention_clauses
+            (status_clause)
+            (description_clause
+              (string))
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))
+                (subtype_constraint)))))))))

@@ -12,7 +12,9 @@ A Tree-sitter parser for PARSER_NAME files.
 
 ## References
 
-<!-- NOTE: add the grammar's references here -->
+[ITU-T Recommendation X.680 - Information technology – Abstract Syntax
+Notation One (ASN.1): Specification of basic
+notation](https://www.itu.int/ITU-T/studygroups/com17/languages/X.680-0207.pdf)
 
 [ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter-grammars/tree-sitter-PARSER_NAME/ci.yml?logo=github&label=CI
 [discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord

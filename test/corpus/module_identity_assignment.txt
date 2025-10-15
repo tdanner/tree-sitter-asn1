@@ -1,0 +1,79 @@
+==========================
+Module identity assignment
+==========================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   ciscoIPsecMIB MODULE-IDENTITY
+	LAST-UPDATED	"200008071139Z"
+	ORGANIZATION	"Cisco Systems, Inc."
+	CONTACT-INFO
+		"       Cisco Systems
+			Enterprise Business Management Unit
+
+		Postal: 170 W Tasman Drive
+			San Jose, CA  95134
+			USA
+
+		   Tel: +1 800 553-NETS
+
+		E-mail: cs-ipsecurity@cisco.com"
+	DESCRIPTION
+		"The MIB module for modeling Cisco-specific
+		 IPsec attributes
+
+   	Overview of Cisco IPsec MIB
+
+   	MIB description
+
+        This MIB models the Cisco implementation-specific
+	attributes of a Cisco entity that implements IPsec.
+	This MIB is complementary to the standard IPsec MIB
+	proposed jointly by Tivoli and Cisco.
+
+   	The ciscoIPsec MIB provides the operational information
+	on Cisco's IPsec tunnelling implementation.
+	The following entities are managed:
+    	1) ISAKMP Group:
+           a) ISAKMP global parameters
+           b) ISAKMP Policy Table
+
+    	2) IPSec Group:
+	   a) IPSec Global Parameters
+	   b) IPSec Global Traffic Parameters
+	   c) Cryptomap Group
+	       - Cryptomap Set Table
+	       - Cryptomap Table
+	       - CryptomapSet Binding Table
+
+    	3) System Capacity & Capability Group:
+	   a) Capacity Parameters
+	   b) Capability Parameters
+
+    	4) Trap Control Group
+    	5) Notifications Group"
+
+	::= { ciscoExperiment 62 }
+
+END
+
+---
+
+(source_file
+    (module_definition
+    (module_identifier)
+    (module_body
+        (assignment
+        (module_identity_assignment
+            (identifier)
+            (last_updated_clause
+            (string))
+            (organization_clause
+            (string))
+            (contact_info_clause
+            (string))
+            (description_clause
+            (string))
+            (object_identifier_value
+            (identifier)
+            (number)))))))
