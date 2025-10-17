@@ -1,0 +1,734 @@
+=================
+object identifier
+=================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   ciscoIPsecMIBObjects     OBJECT IDENTIFIER
+               ::= { ciscoIPsecMIB 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_identifier_assignment
+        (identifier)
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+===========
+object type
+===========
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   cipsIsakmpEnabled  OBJECT-TYPE
+        SYNTAX      TruthValue
+        MAX-ACCESS  read-only
+        STATUS      current
+        DESCRIPTION
+          "The value of this object is TRUE if ISAKMP
+	has been enabled on the managed entity. Otherise
+	the value of this object is FALSE."
+
+        ::= { cipsIsakmpGroup 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+=================
+object table type
+=================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   cipsIsakmpPolicyTable OBJECT-TYPE
+      SYNTAX SEQUENCE OF CipsIsakmpPolicyEntry
+      MAX-ACCESS not-accessible
+      STATUS current
+      DESCRIPTION
+       "The table containing the list of all
+       ISAKMP policy entries configured by the operator."
+        ::= { cipsIsakmpGroup 5 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (sequence_of_type
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+=================
+object entry type
+=================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   cipsIsakmpPolicyEntry OBJECT-TYPE
+      SYNTAX CipsIsakmpPolicyEntry
+      MAX-ACCESS not-accessible
+      STATUS current
+      DESCRIPTION
+         "Each entry contains the attributes
+	 associated with a single ISAKMP
+	 Policy entry."
+      INDEX { cipsIsakmpPolPriority }
+      ::= { cipsIsakmpPolicyTable 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (index_clause
+            (index_value
+              (identifier))))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+=======================
+object entry with AUGMENTS
+=======================
+
+ARISTA-BGP4V2-MIB DEFINITIONS ::= BEGIN
+
+aristaBgp4V2PeerErrorsEntry OBJECT-TYPE
+    SYNTAX     AristaBgp4V2PeerErrorsEntry
+    MAX-ACCESS not-accessible
+    STATUS     current
+    DESCRIPTION
+        "Each entry contains information about errors."
+    AUGMENTS {
+        aristaBgp4V2PeerEntry
+    }
+    ::= { aristaBgp4V2PeerErrorsTable 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (augments_clause
+            (identifier)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+===========
+column list
+===========
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   CipsIsakmpPolicyEntry ::= SEQUENCE {
+      cipsIsakmpPolPriority Integer32,
+      cipsIsakmpPolEncr EncryptAlgo,
+      cipsIsakmpPolHash IkeHashAlgo,
+      cipsIsakmpPolAuth IkeAuthMethod,
+      cipsIsakmpPolGroup DiffHellmanGrp,
+      cipsIsakmpPolLifetime Integer32
+   }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (type_assignment
+        (symbol)
+        (type
+          (sequence_type
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))))))))
+
+=========================
+object with default value
+=========================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   cipsCntlIsakmpPolicyAdded OBJECT-TYPE
+      SYNTAX TrapStatus
+      MAX-ACCESS read-write
+      STATUS current
+      DESCRIPTION
+         "This object defines the administrative state of
+	 sending the IOS IPsec ISAKMP Policy Add trap."
+      DEFVAL { disabled }
+      ::= { cipsTrapCntlGroup 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (identifier)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+============================
+object with hex string defval
+============================
+
+DISMAN-EVENT-MIB DEFINITIONS ::= BEGIN
+
+   mteTriggerComment OBJECT-TYPE
+      SYNTAX SnmpAdminString
+      MAX-ACCESS read-create
+      STATUS current
+      DESCRIPTION
+         "A description of the trigger's function and use."
+      DEFVAL { ''H }
+      ::= { mteTriggerEntry 3 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (hex_string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+================================
+object with OID DEFVAL
+================================
+
+MIOX25-MIB DEFINITIONS ::= BEGIN
+
+   mioxPeerX25CallParamId OBJECT-TYPE
+      SYNTAX InstancePointer
+      MAX-ACCESS read-write
+      STATUS current
+      DESCRIPTION
+         "An index value into the x25CallParmTable."
+      DEFVAL { {0 0} }
+      ::= { mioxPeerEntry 6 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (number)
+            (number)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+=========================
+object with BITS type and set defval
+=========================
+
+DISMAN-EVENT-MIB DEFINITIONS ::= BEGIN
+
+   mteTriggerTest OBJECT-TYPE
+      SYNTAX BITS { existence(0), boolean(1), threshold(2) }
+      MAX-ACCESS read-create
+      STATUS current
+      DESCRIPTION
+         "The type of trigger test to perform."
+      DEFVAL { { boolean } }
+      ::= { mteTriggerEntry 4 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number)))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (identifier)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+=============================================
+column list with underscores in field names
+=============================================
+
+ZSCALER-NSS-MIB DEFINITIONS ::= BEGIN
+
+   NssEntry ::= SEQUENCE {
+      nssIndex Integer32,
+      smsm_cur_smca_conn_est Counter64,
+      smsm_nss_tot_transactions Counter64
+   }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (type_assignment
+        (symbol)
+        (type
+          (sequence_type
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier)))))))))
+
+===============
+object identity
+===============
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+jnxProducts OBJECT-IDENTITY
+    STATUS  current
+    DESCRIPTION
+            "The root of Juniper's Product OIDs."
+    ::= { juniperMIB 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_identity_assignment
+        (identifier)
+        (status_clause)
+        (description_clause
+          (string))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+==========================
+object type with SMIv1 syntax (ACCESS and mandatory status)
+==========================
+
+XUPS-MIB DEFINITIONS ::= BEGIN
+
+xupsIdentManufacturer OBJECT-TYPE
+   SYNTAX DisplayString (SIZE (0..31))
+   ACCESS read-only
+   STATUS mandatory
+   DESCRIPTION
+"The UPS Manufacturer Name (e.g. Powerware Corporation)."
+   ::= { xupsIdent 1}
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))
+              (subtype_constraint)))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+==================================================
+object type with SMIv1 syntax without DESCRIPTION
+==================================================
+
+XUPS-MIB DEFINITIONS ::= BEGIN
+
+xupsInputNumPhases OBJECT-TYPE
+   SYNTAX INTEGER (0..6)
+   ACCESS read-only
+   STATUS mandatory
+   ::= {xupsInput 3}
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype)
+              (subtype_constraint)))
+          (max_access_clause)
+          (status_clause))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+========================================
+object type with write-only access
+========================================
+
+CPQ54NN-MIB DEFINITIONS ::= BEGIN
+
+cpqSaveConfiguration OBJECT-TYPE
+    SYNTAX INTEGER {
+        saveToPrimary(1),
+        saveToSecondary(2)
+    }
+    ACCESS write-only
+    STATUS mandatory
+    DESCRIPTION "Saves configuration"
+    ::= { cpq 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number)))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+========================================
+object with lowercase hex and binary strings
+========================================
+
+HUAWEI-BGP-VPN-MIB DEFINITIONS ::= BEGIN
+
+hwL3vpnVrfRTLimit OBJECT-TYPE
+   SYNTAX Integer32
+   MAX-ACCESS read-create
+   STATUS current
+   DESCRIPTION "Route target limit."
+   DEFVAL { '0'h }
+   ::= { hwL3vpnVrfEntry 5 }
+
+hwL3vpnVrfFlags OBJECT-TYPE
+   SYNTAX BITS { configured(0) }
+   MAX-ACCESS read-only
+   STATUS current
+   DESCRIPTION "VRF flags."
+   DEFVAL { '0'b }
+   ::= { hwL3vpnVrfEntry 6 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (hex_string)))
+        (object_identifier_value
+          (identifier)
+          (number))))
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number)))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string))
+          (defval_clause
+            (binary_string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+========================================
+column list with constrained types
+========================================
+
+CPQWCRM-MIB DEFINITIONS ::= BEGIN
+
+CpqWcrmInternalSensorEntry ::= SEQUENCE {
+    internalSensorIndex
+        INTEGER,
+    internalSensorText
+        DisplayString (SIZE (0..20)),                
+    internalSensorStatus
+        INTEGER
+}
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (type_assignment
+        (symbol)
+        (type
+          (sequence_type
+            (sequence_field
+              (identifier)
+              (basetype))
+            (sequence_field
+              (identifier)
+              (basetype
+                (identifier))
+              (subtype_constraint))
+            (sequence_field
+              (identifier)
+              (basetype))))))))
+
+=========================================
+object with line continuation in string
+=========================================
+
+FORTINET-FORTIAP-MIB DEFINITIONS ::= BEGIN
+
+fapVapEntry OBJECT-TYPE
+    SYNTAX      Integer32
+    MAX-ACCESS  not-accessible
+    STATUS      current
+    DESCRIPTION
+        "An entry containing information applicable \
+         to a particular virtual domain"
+    ::= { fapVapTable 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_type_assignment
+        (identifier)
+        (object_type_clauses
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))))
+          (max_access_clause)
+          (status_clause)
+          (description_clause
+            (string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))

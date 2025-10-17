@@ -1,0 +1,328 @@
+=================
+module compliance
+=================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+cipsMIBCompliance MODULE-COMPLIANCE
+        STATUS  current
+        DESCRIPTION
+           "The compliance statement for entities which
+            implement the Cisco IPsec MIB"
+        MODULE  -- this module
+                MANDATORY-GROUPS {
+                 cipsMIBConfIsakmpGroup,
+                 cipsMIBConfIPSecGlobalsGroup,
+                 cipsMIBConfCapacityGroup,
+                 cipsMIBStaticCryptomapGroup,
+                 cipsMIBMandatoryNotifCntlGroup
+		}
+
+        OBJECT   cipsCntlIsakmpPolicyAdded
+        MIN-ACCESS read-only
+        DESCRIPTION
+          "Write access is not required."
+
+        OBJECT   cipsCntlTooManySAs
+        MIN-ACCESS read-only
+        DESCRIPTION
+          "Write access is not required."
+
+        ::= { cipsMIBConformances 1 }
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (module_compliance_assignment
+        (identifier)
+        (status_clause)
+        (description_clause
+          (string))
+        (compliance_module
+          (comment)
+          (mandatory_groups_clause
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier))
+          (compliance_object
+            (identifier)
+            (min_access_clause)
+            (description_clause
+              (string)))
+          (compliance_object
+            (identifier)
+            (min_access_clause)
+            (description_clause
+              (string))))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+=========================================
+module compliance with OBJECT SYNTAX refinement
+=========================================
+
+ARISTA-BGP4V2-MIB DEFINITIONS ::= BEGIN
+
+aristaBgp4V2StdMIBCompliance MODULE-COMPLIANCE
+    STATUS current
+    DESCRIPTION
+        "The compliance statement for entities which implement the
+         ARISTA-BGP4V2 MIB."
+
+    OBJECT aristaBgp4V2NlriLinkLocalNextHopAddr
+    SYNTAX InetAddress (SIZE(0|20))
+    DESCRIPTION
+        "This object is only present when RFC 2545 extensions for
+         IPv6 are supported by the implementation."
+
+    ::= { aristaBgp4V2Compliances 4 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (module_compliance_assignment
+        (identifier)
+        (status_clause)
+        (description_clause
+          (string))
+        (compliance_object
+          (identifier)
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))
+              (subtype_constraint)))
+          (description_clause
+            (string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+============
+object group
+============
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+cipsMIBConfIsakmpGroup OBJECT-GROUP
+        OBJECTS {
+                cipsIsakmpEnabled,
+                cipsIsakmpIdentity,
+                cipsIsakmpKeepaliveInterval,
+                cipsNumIsakmpPolicies
+		-- cipsIsakmpPolPriority,
+                -- cipsIsakmpPolEncr,
+                -- cipsIsakmpPolHash,
+                -- cipsIsakmpPolAuth,
+                -- cipsIsakmpPolGroup,
+                -- cipsIsakmpPolLifetime
+	}
+	STATUS  current
+	DESCRIPTION
+	"A collection of objects providing Global
+         ISAKMP policy monitoring capability to a
+ 	 Cisco IPsec capable VPN router."
+        ::= { cipsMIBGroups 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (object_group_assignment
+        (identifier)
+        (objects_clause
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier)
+          (comment)
+          (comment)
+          (comment)
+          (comment)
+          (comment)
+          (comment))
+        (status_clause)
+        (description_clause
+          (string))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+============================================
+object compliance with WRITE-SYNTAX refinement
+============================================
+
+BFD-STD-MIB DEFINITIONS ::= BEGIN
+
+bfdCompliances MODULE-COMPLIANCE
+    STATUS current
+    DESCRIPTION
+        "The compliance statement for entities which implement the
+         BFD MIB."
+    MODULE
+        MANDATORY-GROUPS {
+            bfdSessionGroup
+        }
+
+    OBJECT       bfdSessRowStatus
+    SYNTAX       RowStatus { active(1), notInService(2) }
+    WRITE-SYNTAX RowStatus { active(1), notInService(2),
+                             createAndGo(4), destroy(6) }
+    DESCRIPTION  "Support for createAndWait and notReady is not
+                  required."
+    ::= { bfdCompliances 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (module_compliance_assignment
+        (identifier)
+        (status_clause)
+        (description_clause
+          (string))
+        (compliance_module
+          (mandatory_groups_clause
+            (identifier))
+          (compliance_object
+            (identifier)
+            (syntax_clause
+              (type
+                (basetype
+                  (identifier))
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number)))))
+            (write_syntax_clause
+              (type
+                (basetype
+                  (identifier))
+                (enum_constraint
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number))
+                  (named_number
+                    (identifier)
+                    (number)))))
+            (description_clause
+              (string))))
+        (object_identifier_value
+          (identifier)
+          (number))))))
+
+==================
+agent capabilities
+==================
+
+CISCO-OPTICAL-MONITOR-CAPABILITY DEFINITIONS ::= BEGIN
+
+ciscoOpticalMonCapCatOSV08R0601 AGENT-CAPABILITIES
+    PRODUCT-RELEASE "Cisco CatOS 8.6(1)."
+    STATUS          current
+    DESCRIPTION     "CISCO-OPTICAL-MONITOR-MIB capabilities."
+
+    SUPPORTS        CISCO-OPTICAL-MONITOR-MIB
+    INCLUDES        {
+                        cOpticalMIBMonGroup,
+                        cOpticalMIBThresholdGroup
+                    }
+    
+    VARIATION       cOpticalMonEnable
+    SYNTAX          BITS { all(0) }
+    DESCRIPTION
+        "The enumerated values supported are all those
+        defined at the time this clause was written."
+
+    VARIATION       cOpticalParamHighAlarmSev
+    SYNTAX          INTEGER  {
+                        critical(1),
+                        major(2),
+                        minor(3)
+                    }
+    DESCRIPTION
+        "Only limited set of enumerated values
+        are supported."
+
+    ::= { ciscoOpticalMonitorCapability 1 }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (agent_capabilities_assignment
+        (identifier)
+        (product_release_clause
+          (string))
+        (status_clause)
+        (description_clause
+          (string))
+        (supports_clause
+          (identifier))
+        (includes_clause
+          (identifier)
+          (identifier))
+        (variation_clause
+          (identifier)
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number)))))
+          (description_clause
+            (string)))
+        (variation_clause
+          (identifier)
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number)))))
+          (description_clause
+            (string)))
+        (object_identifier_value
+          (identifier)
+          (number))))))

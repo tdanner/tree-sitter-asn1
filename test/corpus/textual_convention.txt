@@ -1,0 +1,215 @@
+========================
+textual convention range
+========================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+   CIPsecLifetime ::= TEXTUAL-CONVENTION
+      STATUS     current
+      DESCRIPTION
+         "Value in units of seconds"
+      SYNTAX  Gauge32(120..86400)
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (textual_convention_definition
+        (identifier)
+        (textual_convention_clauses
+          (status_clause)
+          (description_clause
+            (string))
+          (syntax_clause
+            (type
+              (basetype
+                (identifier))
+              (subtype_constraint))))))))
+
+========================
+textual convention enum
+========================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+    CryptomapType ::= TEXTUAL-CONVENTION
+    STATUS     current
+    DESCRIPTION
+         "The type of a cryptomap entry. Cryptomap
+         is a unit of IOS IPSec policy specification."
+    SYNTAX INTEGER {
+                cryptomapTypeNONE(0),
+                cryptomapTypeMANUAL(1),
+                cryptomapTypeISAKMP(2),
+                cryptomapTypeCET(3),
+                cryptomapTypeDYNAMIC(4),
+                cryptomapTypeDYNAMICDISCOVERY(5)
+             }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (textual_convention_definition
+        (identifier)
+        (textual_convention_clauses
+          (status_clause)
+          (description_clause
+            (string))
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))))))))))
+
+====================================
+textual convention enum with negatives
+====================================
+
+DISMAN-EVENT-MIB DEFINITIONS ::= BEGIN
+
+    ErrorCode ::= TEXTUAL-CONVENTION
+    STATUS     current
+    DESCRIPTION
+         "Error codes for testing"
+    SYNTAX INTEGER {
+                localResourceLack(-1),
+                badDestination(-2),
+                noError(0),
+                tooBig(1)
+             }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (textual_convention_definition
+        (identifier)
+        (textual_convention_clauses
+          (status_clause)
+          (description_clause
+            (string))
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))))))))))
+
+====================================
+textual convention size alternatives
+====================================
+
+CISCO-IPSEC-MIB DEFINITIONS ::= BEGIN
+
+    IPSIpAddress ::= TEXTUAL-CONVENTION
+    STATUS     current
+    DESCRIPTION
+         "An IP V4 or V6 Address."
+    SYNTAX  OCTET STRING(SIZE(4 | 16))
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (textual_convention_definition
+        (identifier)
+        (textual_convention_clauses
+          (status_clause)
+          (description_clause
+            (string))
+          (syntax_clause
+            (type
+              (basetype)
+              (subtype_constraint))))))))
+
+===========================================
+textual convention enum with missing commas
+===========================================
+
+TEST-MIB DEFINITIONS ::= BEGIN
+
+    TestEnum ::= TEXTUAL-CONVENTION
+    STATUS     current
+    DESCRIPTION
+         "Enum with missing commas for error tolerance."
+    SYNTAX INTEGER {
+                value1(1),
+                value2(2)
+                value3(3)
+                value4(4)
+             }
+
+END
+
+---
+
+(source_file
+  (module_definition
+    (module_identifier)
+    (assignment
+      (textual_convention_definition
+        (identifier)
+        (textual_convention_clauses
+          (status_clause)
+          (description_clause
+            (string))
+          (syntax_clause
+            (type
+              (basetype)
+              (enum_constraint
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))
+                (named_number
+                  (identifier)
+                  (number))))))))))

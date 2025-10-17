@@ -1,0 +1,24 @@
+# tree-sitter-PARSER_NAME
+
+[![CI][ci]](https://github.com/tree-sitter-grammars/tree-sitter-PARSER_NAME/actions/workflows/ci.yml)
+[![discord][discord]](https://discord.gg/w7nTvsVJhm)
+[![matrix][matrix]](https://matrix.to/#/#tree-sitter-chat:matrix.org)
+<!-- NOTE: uncomment these if you're publishing packages: -->
+<!-- [![npm][npm]](https://www.npmjs.com/package/tree-sitter-PARSER_NAME) -->
+<!-- [![crates][crates]](https://crates.io/crates/tree-sitter-PARSER_NAME) -->
+<!-- [![pypi][pypi]](https://pypi.org/project/tree-sitter-PARSER_NAME/) -->
+
+A Tree-sitter parser for PARSER_NAME files.
+
+## References
+
+[ITU-T Recommendation X.680 - Information technology – Abstract Syntax
+Notation One (ASN.1): Specification of basic
+notation](https://www.itu.int/ITU-T/studygroups/com17/languages/X.680-0207.pdf)
+
+[ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter-grammars/tree-sitter-PARSER_NAME/ci.yml?logo=github&label=CI
+[discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
+[matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix
+[npm]: https://img.shields.io/npm/v/tree-sitter-PARSER_NAME?logo=npm
+[crates]: https://img.shields.io/crates/v/tree-sitter-PARSER_NAME?logo=rust
+[pypi]: https://img.shields.io/pypi/v/tree-sitter-PARSER_NAME?logo=pypi&logoColor=ffd242
