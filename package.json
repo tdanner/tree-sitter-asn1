@@ -1,6 +1,5 @@
 {
   "name": "tree-sitter-asn1",
-  "type": "module",
   "version": "0.1.0",
   "description": "ASN.1 (MIB) grammar for tree-sitter",
   "repository": "https://github.com/tdanner/tree-sitter-asn1",
